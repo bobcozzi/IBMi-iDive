@@ -1,5 +1,56 @@
 # Changelog
 
+## 1.0.2 - 30 November 2026
+
+### Added
+- macOS: Install Update and Restart in Settings > Support. Updates verify the
+  published SHA-256 checksum, Developer ID signature, app identity, and version
+  before replacing the running installation. A previous-app backup is retained.
+  Windows continues to use manual downloads; iPad updates use the App Store.
+- Spooled File Viewer: Previous Error and Next Error icon buttons appear for
+  recognized compiler listings. Settings > Spooled Files > Viewer > Omit messages
+  excludes selected diagnostic IDs from error navigation and *ERR/*ERROR search;
+  RNF7031 and RNF7089 are omitted by default. Ordinary text search is unchanged.
+- Job Scheduler: Copy details, Copy (Duplicate) Entry through ADDJOBSCDE, and
+  recovery of the last deleted batch through Undo or the context menu. Recovery
+  creates new entries, so entry numbers may differ. The recovery buffer lasts
+  only for the current app session and is tied to the originating connection.
+- Admin: Shift-click range selection in all views and a Job Queue details dialog.
+- Message Details: copy and local print actions, plus a resizable dialog.
+- IFS viewer: expanded syntax highlighting, sandboxed HTML layout and image
+  previews, a configurable preview-size limit, and a large-file confirmation.
+- Per-connection Startup Panel selection, with *SETTINGS using the global choice.
+
+### Changed
+- Viewer controls place Top and Bottom between Filter and Greenbar.
+- New/default Admin lists include Active Jobs, Output Queues, and Job Scheduler;
+  optional Job Queues, Printers, and QHST remain available through Add All.
+  Explicit saved view lists and column layouts are preserved.
+- Updated default Printer and Job Queue column order and labels.
+- Connection/settings/history transfer actions are grouped on Application settings;
+  export-format settings are named Save as Options.
+- Nested CL command fields use larger aligned textareas and wrapped previews.
+
+### Fixed
+- Returning from a job-filtered spool list no longer implicitly leaves Users
+  disabled. Blank enabled Users uses all users for a specific job and the current
+  user when Job Filter is off. Explicit Users criteria are preserved, with a
+  status notice when they restrict the job list. Temporary diagnostic logs removed.
+- Zero-page spooled files are skipped by View with a status notice.
+- RPG Message Summary navigation visits distinct adjacent diagnostic IDs.
+- Page-layout mouse selection aligns with the text, including across page breaks;
+  error highlighting no longer competes with selecting text to copy.
+- IFS folder refresh/tree synchronization, recursive folder deletion, sorted-list
+  selection, and download-cancellation dialog handling.
+- Auto Recall saves separate local session files without duplicating editor text
+  in connection profiles and preserves local saves when host recall is unavailable.
+
+### Distribution Notes
+- macOS Apple Silicon builds are Developer ID signed, notarized, and stapled.
+- Windows x64 builds are unsigned and cross-compiled; Windows runtime testing
+  remains required. Microsoft Edge WebView2 Runtime is required.
+- The IFS text editor and frontend development-toolchain upgrade are deferred.
+
 ## 1.0.0
 
 First release under the iDive name. iDive continues IBMi-RUNSQL (last release

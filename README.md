@@ -15,8 +15,8 @@ Download installers and executables from
 
 | Platform             | Release                                                                             |
 | -------------------- | ----------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.0.0 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.0-macos)     |
-| Windows, x64         | [1.0.0 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.0-windows) |
+| macOS, Apple Silicon | [1.0.2 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.2-macos)     |
+| Windows, x64         | [1.0.2 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.2-windows) |
 
 Choose the `.dmg` or `.zip` under the release's **Assets** section. SHA-256
 files are attached to each release.
@@ -25,6 +25,12 @@ The macOS application ZIP and DMG are signed, notarized, and stapled. The
 Windows executable is unsigned and cross-compiled; it has **not been
 runtime-tested on Windows**. Extract the ZIP before launching the executable;
 Microsoft Edge WebView2 Runtime is required.
+
+Version 1.0.2 adds verified automatic update installation and restart on macOS
+through Settings > Support. Earlier versions without that action require a
+manual download. Windows updates remain manual. Automatic updates retain a
+previous-app backup beside the installation; do not remove it until the updated
+app has been verified.
 
 iPad support remains private development only. No public iPad asset is provided.
 
