@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.0.3 - 1 December 2026
+
+### Added
+- Save Selected Row(s) exports highlighted SQL/CL, Messages, Admin, IFS, spool-list and detached pinned rows as CSV, JSON, TAB or Markdown.
+- Save As detects partial lists and offers saving loaded rows or fetching the remaining rows without rerunning SQL.
+- LOB cells offer bounded Text/Hex viewing, copy, prompted downloads and direct single/multi-row downloads with remembered destinations.
+- CLOB and DBCLOB cells show short Unicode text previews, with locator previews loaded as cells become visible.
+- QHST entries open Message Details with second-level help and the qualified sender job.
+- Display Job includes expanded subsystem/group details and Share/PDF actions, also available for Job Log.
+- Settings > Support includes Exit iDive, using the existing script-save and quit-confirmation flow.
+- iDive for Mobile is now available on the Apple App Store.
+
+### Changed
+- Save Options groups CSV heading/delimiter choices and the configurable Downloads Folder, with application-data access in Settings.
+- SQL/CL font settings show effective editor/result sizes, and Message Details gains a touch-friendly resize grip and native sharing.
+- New/default Active Jobs presets explicitly select QINTER and QBATCH while preserving existing saved Admin lists.
+- LOB and selected-row saves report their actual destinations in the originating Session Log without changing panels.
+- Go toolchains and supporting dependencies are updated, with consolidated CCSID conversion and compatibility coverage.
+
+### Fixed
+- Shared context-menu gestures handle iPad Ctrl-click/long-press, suppress delayed native menus and preserve deliberate text selection.
+- macOS menus opened in an inactive window dismiss when clicking another application.
+- iPad Exit iDive and Command-Q follow the approved native shutdown path rather than the framework's inactive quit implementation.
+- IFS C++ highlighting handles CRLF source, and Hex display preserves byte-exact content and configured widths.
+- Message/help and IFS decoding use the consolidated CCSID paths while retaining documented legacy fallbacks.
+- Saving Connections refreshes Admin presets, and session-script persistence avoids unnecessary unchanged host writes.
+
+### Distribution Notes
+- macOS Apple Silicon releases are Developer ID signed, notarized and stapled; Windows x64 releases remain unsigned and require WebView2.
+- Microsoft reported no virus issue for the previously submitted Windows executable; this new 1.0.3 binary has not been Defender-scanned or runtime-tested on Windows.
+- Known limitation: selected-row exports can contain `<large object>` instead of rendered LOB previews; full content remains available through Download LOB content.
+- The IFS text editor and frontend development-toolchain upgrade remain deferred.
+
 ## 1.0.2 - 30 November 2026
 
 ### Added

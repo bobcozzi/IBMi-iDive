@@ -13,10 +13,11 @@ private repository.
 Download installers and executables from
 [GitHub Releases](https://github.com/bobcozzi/IBMi-iDive/releases).
 
-| Platform             | Release                                                                             |
-| -------------------- | ----------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.0.2 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.2-macos)     |
-| Windows, x64         | [1.0.2 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.2-windows) |
+| Platform             | Release                                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| macOS, Apple Silicon | [1.0.3 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.3-macos)                    |
+| Windows, x64         | [1.0.3 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.3-windows)                |
+| iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 Choose the `.dmg` or `.zip` under the release's **Assets** section. SHA-256
 files are attached to each release.
@@ -32,7 +33,7 @@ manual download. Windows updates remain manual. Automatic updates retain a
 previous-app backup beside the installation; do not remove it until the updated
 app has been verified.
 
-iPad support remains private development only. No public iPad asset is provided.
+iPad downloads and updates are available through the [Apple App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973); no IPA is distributed through GitHub.
 
 <p align="center">
   <img src="media/iDive-splash.png" alt="iDive for IBM i" width="720">
