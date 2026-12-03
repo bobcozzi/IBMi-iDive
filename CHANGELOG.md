@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0.5 - 3 December 2026
+
+### Added
+- Connection profiles support SQL isolation levels `*NONE`, `*CHG`, `*CS`,
+  `*ALL`, and `*RR`. Non-`*NONE` levels offer autocommit or manual commit;
+  defaults are `*NONE` and autocommit on. Profile changes apply only to
+  subsequent connections.
+- Manual transactions can be completed using SQL `COMMIT` or `ROLLBACK`.
+  Explicitly commit or roll back pending work before disconnecting.
+
+### Changed
+- The SQL editor excludes comments from the running-statement highlight, and
+  the formatter handles comments immediately following SQL keywords.
+
+### Fixed
+- Fixed the editor's first-click scroll selection regression.
+
+### Distribution Notes
+- Host testing on IBM i V7R3 is partial: `*CS` with manual commit and with
+  autocommit enabled was tested, as was an `*UR` dirty-read scenario. Other
+  isolation and autocommit combinations remain unverified.
+- On macOS, the first click in an inactive window may only activate it; the
+  caret may not relocate on that click, although it no longer starts a
+  selection drag. Native first-click caret placement remains unresolved.
+- Windows x64 is unsigned and cross-compiled; it has not been runtime-tested
+  on Windows or checked with Defender. Microsoft Edge WebView2 is required.
+
 ## 1.0.4 - 3 December 2026
 
 ### Added

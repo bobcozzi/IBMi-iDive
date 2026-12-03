@@ -15,8 +15,8 @@ Download installers and executables from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.0.4 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.4-macos)                    |
-| Windows, x64         | [1.0.4 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.4-windows)                |
+| macOS, Apple Silicon | [1.0.5 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.5-macos)                    |
+| Windows, x64         | [1.0.5 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.5-windows)                |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 Choose the `.dmg` or `.zip` under the release's **Assets** section. SHA-256
@@ -45,6 +45,9 @@ iPad downloads and updates are available through the [Apple App Store](https://a
   INSERT/UPDATE copy.
 - Connection-scoped SQL variables, positional/named bind values, and prompts
   for missing values. These substitute SQL text locally, not prepared parameters.
+- Per-connection SQL isolation and autocommit settings. Defaults are `*NONE`
+  and autocommit on; profile changes apply to subsequent connections only.
+  For manual transactions, explicitly `COMMIT` or `ROLLBACK` before disconnecting.
 - Spooled files (SCS and AFPDS viewing), IFS browsing, message queues and
   inquiry replies, and Admin panels.
 - Auto Recall of the editor session, saved to the IBM i IFS (`/iDive` folder in
