@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.0.4 - 3 December 2026
+
+### Added
+- SQL scripts support connection-scoped named values with VAR/UNDEF, named :name and &name references, positional ? markers, and following BIND directives, including reset and missing-value prompts.
+- A movable bind-value dialog requests missing values before execution; a compact SQL: bar shows the submitted statement when substitution changes it.
+- SQL/CL results offer a persistent LOB preview toggle and configurable placeholder text without discarding already-loaded previews.
+
+### Changed
+- LOB Viewer controls and settings use clearer page-size, content-download and preview wording, with paging and full downloads kept separate.
+- iPad settings explain private application storage and the Files Downloads location.
+- CodeMirror editor packages include upstream composition, focus-selection and iOS input fixes; a general fix for intermittent hardware-keyboard problems is not claimed.
+
+### Fixed
+- CL prompting supports repeated qualified parameter values such as STRJRNPF FILE: add/remove complete file/library pairs, update the preview, submit with Enter and preserve all pairs when reopening a command.
+- Job Scheduler Undo preserves held/released state using newly assigned entry numbers and avoids automatically creating duplicates after ambiguous recovery results.
+- SQL errors use the host-reported statement position to locate the error when the submitted text still matches the editor statement.
+- LOB Viewer keeps More/Top/Bottom controls synchronized with available content and paging state.
+
+### Distribution Notes
+- SQL bind values are client-side text substitution, not database prepared parameters. Quote SQL literals appropriately and do not substitute untrusted input.
+- macOS Apple Silicon releases are Developer ID signed, notarized and stapled; Windows x64 releases remain unsigned, cross-compiled and require WebView2.
+- This Windows binary has not been runtime-tested or newly Defender-scanned; earlier Microsoft scan results apply only to the previously submitted executable.
+- Selected-row exports can still contain <large object> instead of rendered LOB previews; full content remains available through LOB downloads.
+- The iPad update uses its separate App Store version 1.0.1. Developer reports iPad LOB testing complete; App Store availability depends on upload, review and approval.
+
 ## 1.0.3 - 1 December 2026
 
 ### Added
