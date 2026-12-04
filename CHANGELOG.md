@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.6 - 4 December 2026
+
+### Added
+- Disconnect now asks for confirmation, with a Never ask again option and a
+  corresponding setting.
+- Importing or exporting connections and settings offers a choice of active
+  hosts, including eligible detached connections.
+
+### Changed
+- Session recall and persistence distinguish the first active connection to
+  each host from additional connections, preserving each tab's editor text.
+- Disconnect saves the active session before closing its connection.
+
+### Distribution Notes
+- macOS Apple Silicon artifacts are Developer ID signed, notarized and stapled.
+- Windows x64 is signed as Robert Cozzi using Microsoft Artifact Signing and
+  timestamped. The signature is verified, but this build has not been
+  runtime-tested on Windows or newly checked with Microsoft Defender; signing
+  does not guarantee that SmartScreen warnings will disappear.
+- Microsoft Edge WebView2 Runtime is required on Windows.
+- The iPad app is versioned and distributed separately through the App Store.
+
 ## 1.0.5 - 3 December 2026
 
 ### Added

@@ -15,17 +15,18 @@ Download installers and executables from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.0.5 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.5-macos)                    |
-| Windows, x64         | [1.0.5 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.5-windows)                |
+| macOS, Apple Silicon | [1.0.6 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.6-macos)                    |
+| Windows, x64         | [1.0.6 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.6-windows)                |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 Choose the `.dmg` or `.zip` under the release's **Assets** section. SHA-256
 files are attached to each release.
 
 The macOS application ZIP and DMG are signed, notarized, and stapled. The
-Windows executable is unsigned and cross-compiled; it has **not been
-runtime-tested on Windows**. Extract the ZIP before launching the executable;
-Microsoft Edge WebView2 Runtime is required.
+Windows executable is signed and timestamped; it has **not been runtime-tested
+on Windows** or newly checked with Microsoft Defender. Signing does not
+guarantee that SmartScreen warnings will disappear. Extract the ZIP before
+launching the executable; Microsoft Edge WebView2 Runtime is required.
 
 Version 1.0.2 adds verified automatic update installation and restart on macOS
 through Settings > Support. Earlier versions without that action require a
@@ -79,7 +80,8 @@ Auto Recall keeps the SQL/CL script for each connection between sessions.
 - To pull the host's saved script into a connection on demand, choose
   Connections > Load Script from Host.
 - Disconnect and Reconnect, also on the Connections menu, apply to the active
-  connection. A reconnect keeps its connection number.
+  connection. Disconnect asks for confirmation unless disabled in settings;
+  a reconnect keeps its connection number.
 
 ## Requirements
 
