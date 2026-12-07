@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.0.8 - 7 December 2026
+
+### Added
+- CCSID 284 support for SQL results and host/job metadata, verified against
+  network protocol mappings and focused codec tests.
+- CCSID 937 mixed single-byte/double-byte decoding for Japanese host data.
+- Live-verified CCSID 1141 decoding support for German and other German-style
+  EBCDIC text.
+- Opt-in `Translate CCSID 65535` handling for SQL CHAR/VARCHAR values, with a
+  separate decoding CCSID setting for Job CCSID or an explicit override.
+- Visible credential-vault save failures that preserve the connection draft and
+  retain existing legacy password fallback behavior.
+
+### Fixed
+- SQL job identifiers, column headings, and 284-tagged text no longer depend on
+  an incorrect CP037 guess for CCSID 284 values.
+- Unsupported CCSIDs continue to display hexadecimal data rather than silently
+  guessing or corrupting text.
+- Result metadata retains the original field CCSID while optionally reporting
+  the effective decoding CCSID.
+- Decoded 65535 and hex-fallback values are passed correctly through normal and
+  streaming Excel exports.
+
+### Changed
+- SQL Settings now groups 65535 CHAR/VARCHAR translation and decoding CCSID
+  separately from CLOB handling.
+- CLOB 65535 translation and Bidi conversion remain explicitly disabled until
+  1.0.9 work is implemented and live-tested.
+
+### Distribution Notes
+- macOS Apple Silicon artifacts will be Developer ID signed, notarized and
+  stapled.
+- Windows x64 artifacts will be signed and timestamped through Microsoft
+  Artifact Signing. The public Windows release provides the signed ZIP and
+  SHA-256 only, without a standalone EXE download.
+- Windows runtime, Microsoft Defender, and SmartScreen behavior remain subject
+  to final testing; signing does not guarantee warning-free installation.
+- The iPad release is built and submitted separately through the App Store.
+- CCSID 937, 284, 1141, and 65535 translation require validation against each
+  host's actual field metadata and data; unsupported or malformed values retain
+  the hex fallback.
+
 ## 1.0.7 - 6 Dec 2026
 
 ### Added
