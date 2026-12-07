@@ -15,18 +15,26 @@ Download installers and executables from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.0.6 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.6-macos)                    |
-| Windows, x64         | [1.0.6 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.6-windows)                |
+| macOS, Apple Silicon | [1.0.7 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.7-macos)                    |
+| Windows, x64         | [1.0.7 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.7-windows)                |
+| Linux, x64           | [1.0.7 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.0.7-linux)                    |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
-Choose the `.dmg` or `.zip` under the release's **Assets** section. SHA-256
-files are attached to each release.
+Choose the `.dmg`, `.zip`, or Linux `.tar.gz` under the release's **Assets**
+section. SHA-256 files are attached to each release.
 
 The macOS application ZIP and DMG are signed, notarized, and stapled. The
-Windows executable is signed and timestamped; it has **not been runtime-tested
-on Windows** or newly checked with Microsoft Defender. Signing does not
-guarantee that SmartScreen warnings will disappear. Extract the ZIP before
-launching the executable; Microsoft Edge WebView2 Runtime is required.
+Windows ZIP contains the signed and timestamped executable. The public Windows
+release provides the ZIP and SHA-256 only, not a standalone executable asset;
+extract the ZIP before launching. The Windows build has **not been runtime-tested
+on Windows** or newly checked with Microsoft Defender. Signing does not guarantee
+that SmartScreen warnings will disappear. Microsoft Edge WebView2 Runtime is
+required.
+
+The Linux archive was built on Ubuntu 24.04 and requires GTK 4 and WebKitGTK
+6.0. Updates are manual. Linux startup was smoke-tested on a virtual display
+with the WebKit sandbox disabled for the CI environment; normal desktop and
+IBM i connectivity testing have not yet been completed.
 
 Version 1.0.2 adds verified automatic update installation and restart on macOS
 through Settings > Support. Earlier versions without that action require a

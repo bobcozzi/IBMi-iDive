@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.0.7 - 6 Dec 2026
+
+### Added
+- SQL formatter settings support Preserve, Uppercase, and Lowercase for keywords,
+  parameters, table names, schema names, and column names, plus configurable
+  second-line indentation and line width.
+- SQL catalog keyword, routine, parameter, table, schema, and column suggestions
+  apply the configured casing while preserving quoted and genuinely invalid
+  identifiers.
+- Opt-in SQL runner shortcuts run the statement at the cursor: Ctrl+Enter and
+  Ctrl+R on Windows/Linux and Cmd+Enter and Cmd+R on macOS.
+- SQL formatter handling for named `=>` parameters, quoted-string boundary
+  punctuation, `GROUP BY`/`ORDER BY`, aliases, nested queries, and DDL identifiers.
+- CCSID 1141 support for SQL, LOB, message, IFS, and SCS/spooled-file decoding,
+  including German umlauts, sharp-s, Euro, and macron fixtures.
+
+### Fixed
+- SQL major clauses such as `FROM`, `WHERE`, `SET`, `GROUP BY`, and `ORDER BY`
+  use the configured second-line indent, while `SELECT` remains at column 1.
+- Named parameter completion no longer quotes simple catalog parameter names or
+  adds a duplicate `=>` when the operator already follows the cursor.
+- Long quoted SQL values remain with their closing punctuation at the formatting
+  margin instead of moving invalid suffixes onto a separate line.
+
+### Distribution Notes
+- macOS Apple Silicon artifacts are Developer ID signed, notarized and stapled.
+- Windows x64 is signed as Robert Cozzi using Microsoft Artifact Signing and
+  timestamped. The public Windows release provides a ZIP archive and SHA-256,
+  rather than a directly downloadable standalone EXE.
+- The Windows build has not been runtime-tested or newly checked with Microsoft
+  Defender. Signing does not guarantee that SmartScreen warnings will disappear.
+- Microsoft Edge WebView2 Runtime is required on Windows.
+- Linux x64 is built on Ubuntu 24.04 and requires GTK 4 and WebKitGTK 6.0.
+  Startup was smoke-tested on a virtual display with the WebKit sandbox disabled
+  in CI; normal Linux desktop and IBM i connectivity testing remain outstanding.
+- The iPad app is versioned and distributed separately through the App Store.
+
 ## 1.0.6 - 4 December 2026
 
 ### Added
