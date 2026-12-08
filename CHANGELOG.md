@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.10 - 8 December 2026
+
+### Added
+- Copy CLOB and DBCLOB content to the clipboard with a configurable size limit.
+  UTF-8 text stored in a BLOB can also be copied as text, including XML, HTML,
+  and JSON. Binary BLOBs can be saved to a file without conversion.
+- BLOB text viewing in the LOB Viewer and a choice to copy the full LOB or
+  the currently viewed content when the preview is partial.
+- Filename suffix suggestions for recognized LOB text and image formats.
+
+### Changed
+- LOB settings separate viewer page size, clipboard size, and result-grid
+  preview size. The clipboard default is 1 MB, and the viewer is limited to
+  1 MiB of loaded preview data.
+- LOB context menus distinguish saving LOB contents from exporting result rows.
+  BLOBs in result-row exports remain placeholders, with a warning.
+- Improved SCS spooled-file positioning and code-page selection, with image
+  viewing available for *LINE and *AFPDSLINE where host transforms support it.
+
+### Distribution Notes
+- macOS Apple Silicon artifacts are Developer ID signed, notarized and stapled.
+- Windows x64 artifacts are signed and timestamped. Windows runtime testing and
+  a new Defender scan remain outstanding; signing does not guarantee no warnings.
+- Linux x86-64 is built and smoke-tested in GitHub Actions; a physical Linux
+  desktop and IBM i connectivity test remain outstanding.
+- The iPad release is separate and is not updated in this desktop release.
+- The planned Windows installer, in-app Windows update, CCSID/Bidi work, and
+  other unfinished items are deferred beyond this desktop release.
+
 ## 1.0.9 - 8 December 2026
 
 ### Added
