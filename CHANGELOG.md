@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.0.9 - 8 December 2026
+
+### Added
+- CCSID 285 (UK/Ireland EBCDIC) support, verified byte-for-byte against the
+  JTOpen conversion table, and available in the Decoding CCSID list.
+- Per-connection `Unsupported CCSID Translation` setting (SQL Settings, CCSID
+  Translation) that chooses how data in an unsupported CCSID is displayed.
+- `LOB Text in Saved Results` setting. Save As, Copy as and Save Selected
+  Row(s) can now include CLOB/DBCLOB text beyond the grid preview, up to a
+  chosen character limit.
+- Job schedule entries can be copied, including recovery of the new entry name.
+- Message queues can delete selected messages, with swipe-to-delete on touch
+  devices and a confirmation prompt.
+- `Check for updates at startup` setting and a Help menu `Check for Updates`
+  command.
+
+### Changed
+- Unsupported CCSID data now defaults to translation as CCSID 37 instead of
+  hexadecimal display. The previous hexadecimal behavior remains selectable.
+- Delete actions in context menus are grouped and marked with a trash icon.
+- On Windows, Check for Updates now explains that updates are installed
+  manually from the downloaded ZIP.
+
+### Fixed
+- Column resizing now works with a finger, Apple Pencil, and trackpad on iPad.
+- Save Selected Row(s) exports the text a LOB cell displays instead of a
+  placeholder.
+
+### Distribution Notes
+- macOS Apple Silicon artifacts are Developer ID signed, notarized and stapled.
+- Windows x64 artifacts are signed and timestamped through Microsoft Artifact
+  Signing. The public Windows release provides the signed ZIP and SHA-256 only.
+  The Windows build has not been runtime-tested on Windows; signing does not
+  guarantee warning-free installation.
+- The Linux x86-64 archive is built and smoke-tested on Ubuntu 24.04 in GitHub
+  Actions; it has not been run on a physical Linux desktop.
+- The iPad release is built and submitted separately through the App Store.
+
 ## 1.0.8 - 7 December 2026
 
 ### Added
@@ -27,7 +65,7 @@
 - SQL Settings now groups 65535 CHAR/VARCHAR translation and decoding CCSID
   separately from CLOB handling.
 - CLOB 65535 translation and Bidi conversion remain explicitly disabled until
-  1.0.9 work is implemented and live-tested.
+  1.0.10 work is implemented and live-tested.
 
 ### Distribution Notes
 - macOS Apple Silicon artifacts will be Developer ID signed, notarized and
