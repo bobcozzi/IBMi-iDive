@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.11 - 9 December 2026
+
+### Added
+- Expanded single-byte and Latin text CCSID coverage, plus additional Japanese,
+  Korean, and Chinese DBCS decoding for SQL results.
+- Additional supported CCSIDs in the connection's Decoding CCSID selection.
+
+### Notes
+- The new mappings expand decoding of SQL results; INSERT and UPDATE remain
+  supported through the existing Unicode SQL statement path. Live IBM i
+  validation remains pending; additional DBCS spool support is not included.
+
 ## 1.0.10 - 8 December 2026
 
 ### Added
