@@ -6,6 +6,33 @@
 - Expanded single-byte and Latin text CCSID coverage, plus additional Japanese,
   Korean, and Chinese DBCS decoding for SQL results.
 - Additional supported CCSIDs in the connection's Decoding CCSID selection.
+- Change passwords through the IBM i Signon Server from Connections, including
+  recovery when a password has expired and support for QPWDLVL 4.
+- Session Log details for Remote Command, Database, and IFS File Server
+  connections, including each server's endpoint and job when available.
+- Pivot complete SQL results of up to nine rows, with resizable pivot columns.
+- Add the SYS Admin view to a connection's startup list when desired.
+
+### Changed
+- GO remains available before connection details are complete and reports
+  missing host or User ID when clicked. Connection attempts continue in their
+  originating tabs while users switch among other connections.
+
+### Fixed
+- Selecting a saved Quick Connect profile now closes its dropdown reliably.
+- Background connection activity and results remain with their owning tab and
+  appear in that tab's Session Log when revisited.
+- Quoted SQL aliases display without their surrounding double quotes.
+- Reconnect and Disconnect become available as soon as the replacement session
+  is established, while post-connect setup continues.
+- Quit confirmation keeps the user informed when saving session scripts fails
+  or times out, and an explicit Save retries a skipped host copy.
+
+### Distribution Notes
+- The iPad app is not updated in this desktop release; the development build
+  remains under testing.
+- The Linux Backspace fix has not yet been verified by an end user on Linux.
+- Windows signing does not imply runtime testing or a Defender scan.
 
 ### Notes
 - The new mappings expand decoding of SQL results; INSERT and UPDATE remain
