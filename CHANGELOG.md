@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.12 - 10 December 2026
+
+### Fixed
+- Auto Recall no longer blocks a session save when an editor autosave is
+  already waiting for the host copy to be restored. This can also unblock
+  Exit, Reconnect, and Disconnect when they are waiting for that save.
+
+### Changed
+- Local SQL/CL session files use `Last_iDive_SQL_SESSION_<host>_<user>.sql`
+  on all platforms. Additional connections to the same host and user use
+  `_2`, `_3`, and so on before `.sql`. Existing files migrate when recalled.
+- On iPad, local Auto Recall files now default to the app’s Downloads folder.
+
 ## 1.0.11 - 9 December 2026
 
 ### Added
