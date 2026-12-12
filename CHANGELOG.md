@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased - 11 December 2026
+
+### Added
+
+- Preview Epson ESC/POS receipts and Zebra ZPL II labels directly from
+  Spooled Files. Zebra previews show Code 39 barcodes and print dimensions
+  in inches, with controls for zoom, printer DPI, and label width. Combined
+  previews detect the printer format and can apply a Zebra setup spool to
+  the labels that follow it.
+- Add a Line Highlight toggle to the spool text viewer, with configurable
+  color and row count.
+- Add the Message ID Lookup Admin view, with a message-file finder and a
+  detail dialog for message help and substitution fields.
+- Reorder connection tabs by dragging. Connection titles can include the
+  IBM i partition name, which also appears in the active connection badge.
+
+### Changed
+
+- Group preview actions and download formats separately in the Spooled Files
+  context menu. Use View as one object to preview multiple selected spools.
+- Cmd+A or Ctrl+A selects the loaded rows in the focused results grid that
+  match its current filter. The Row column stays visible while scrolling
+  horizontally.
+- The SQL/CL ROW heading toggles Scroll Lock for repeated runs of the same
+  statement. Other result panels return to the top left on refresh.
+- Use the Connected badge’s green to highlight the active connection tab.
+- Improve Job Log viewing and show a clear message when a job has already
+  ended and its log is unavailable.
+
+### Fixed
+
+- Quit and Disconnect confirmations accept ordinary mouse clicks across
+  their buttons.
+- A failed attribute lookup leaves the spool entry visible with its
+  available attributes.
+
 ## 1.0.12 - 10 December 2026
 
 ### Fixed
