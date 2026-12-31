@@ -1,62 +1,58 @@
-# IBMi-iDive - IBM i Host Requirements
+# IBM i host requirements for iDive
 
-IBMi-iDive talks directly to the standard IBM i **host servers** (the same ones IBM Access Client Solutions and JTOpen/JT400 use). It does NOT use Mapepire, SSH, FTP, or any server-side install.
+[User Guide](USER_GUIDE.md) · [Downloads](README.md#downloads)
 
-## Host servers and ports
+For desktop 1.1.2, start with the Remote Command and Database host servers.
+Ask your IBM i administrator which host name, TLS setting and services to
+use. Each additional feature below uses its own service. An SQL connection
+can work even when a display or printer cannot connect.
 
-| Host server (STRHOSTSVR value) | Service name | Plain port | TLS port | Server job | Used by IBMi-iDive for |
-|---|---|---|---|---|---|
-| `*RMTCMD` | `as-rmtcmd` | 8475 | 9475 | QZRCSRVS | CL commands, program calls, command prompter metadata. Required to connect. |
-| `*DATABASE` | `as-database` | 8471 | 9471 | QZDASOINIT | SQL (Run SQL, Admin views, most lists). Required to connect. |
-| `*FILE` | `as-file` | 8473 | 9473 | QPWFSERVSO | IFS browsing, viewing, upload/download. |
-| `*NETPRT` | `as-netprt` | 8474 | 9474 | QNPSERVS | Spooled-file View as images (AFPDS) and related print-server features. |
-| (port mapper) | n/a | 449 | n/a | n/a | Lookup of the ports above. |
+## Services by task
 
-Not used by IBMi-iDive: `*SIGNON` (8476/9476), `*CENTRAL` (8470/9470), `*DTAQ` (8472/9472), Mapepire (default 8076), SSH (22), FTP/Telnet. The user-profile sign-on is performed directly on each host server connection above, so the `*SIGNON` server is not contacted.
+| Task | IBM i service | TCP | TLS |
+| --- | --- | ---: | ---: |
+| CL, prompting and program calls | `*RMTCMD` / `as-rmtcmd` | 8475 | 9475 |
+| SQL, results and database jobs | `*DATABASE` / `as-database` | 8471 | 9471 |
+| Native IFS listings and file transfers | `*FILE` / `as-file` | 8473 | 9473 |
+| Print server access for spooled file images | `*NETPRT` / `as-netprt` | 8474 | 9474 |
+| Change an IBM i password | `*SIGNON` / `as-signon` | 8476 | 9476 |
+| Interactive 5250 display and virtual printer sessions | Telnet | 23 | 992 |
 
-## Connection behavior
+These are the default ports. See [IBM’s TCP/IP port reference](https://www.ibm.com/support/pages/tcpip-ports-required-ibm-i-access-and-related-functions).
+iDive looks up host server names through the mapper on TCP 449 and
+falls back to their default ports if lookup fails. For TLS, the lookup
+uses the secure service name, such as `as-database-s`. The built-in 5250
+display and printer clients use the standard Telnet ports directly.
 
-1. For each server, the app asks the **port mapper on TCP 449** for the port (`as-database`, or `as-database-s` when TLS is on).
-2. If the port mapper cannot be reached or does not know the service, it falls back to the well-known port in the table (plus 1000 for TLS).
-3. Connect order: Remote Command server first, then Database server. IFS and print servers are connected on first use of those features.
-4. Plain connections use ports 84xx; the profile's **TLS** option switches to ports 94xx.
+## Before connecting
 
-## What must be running on the IBM i
+- Use an enabled IBM i profile with authority to the libraries, paths,
+  queues and operations you need. The connection signs on to each host
+  service it uses. A separate Signon Server connection is used for password changes.
+- Select **Secure TLS** when your administrator has configured secure
+  services. iDive requires TLS 1.2 or later for secure connections. Use
+  the host name on the certificate and a trusted certificate chain.
+  Check the certificate assignment for each affected service, including Telnet.
+- On systems without the File Server, choose SQL in **Connections → IFS Options**
+  where the required SQL services are available. For IBM i 7.2, plan on
+  File Server access for IFS listings. IBM i release, installed PTFs and
+  authority can affect individual functions.
+- A printer session needs a suitable virtual device and output queue,
+  plus authority to use them. Review the queue before starting a writer.
+  A display session may require a manual sign-on even with Bypass Signon on.
 
-- TCP/IP active (`STRTCP`) and these host servers started. `*ALL` is not required; start only what is needed:
-  ```
-  STRHOSTSVR SERVER(*RMTCMD)
-  STRHOSTSVR SERVER(*DATABASE)
-  STRHOSTSVR SERVER(*FILE)      (IFS features)
-  STRHOSTSVR SERVER(*NETPRT)    (spooled-file image views)
-  STRHOSTSVR SERVER(*SVRMAP)    (port mapper, TCP 449)
-  ```
-  `SERVER(*ALL)` also works but starts servers iDive never uses (`*CENTRAL`, `*DTAQ`, `*SIGNON`). Verify with `WRKACTJOB SBS(QSYSWRK)` / `NETSTAT *CNN` (daemon jobs such as QZRCSRVSD, QZDASRVSD, QPWFSERVSD, QNPSERVD).
-- Server mapper (`*SVRMAP`, 449) is recommended but optional: if it is unreachable the app falls back to the default ports.
-- Autostart (optional): `CHGSVRAUTO SVR(*ALL) AUTOSTART(*YES)`.
-- Firewalls must allow the ports above from the client (449 plus 8471/8473/8474/8475, or the 94xx equivalents for TLS).
+## Isolating a problem
 
-## TLS
+| Symptom | Check with your administrator |
+| --- | --- |
+| Initial connection times out | Verify the host name, VPN or route, Remote Command and Database services, and the ports for the selected TLS mode. |
+| Secure negotiation fails or the connection closes early | Confirm that the service accepts TLS on that port. Verify the host name, certificate and trust chain. |
+| Sign-on is rejected | Verify the profile, password status and host server exit rules before retrying. |
+| SQL works but a folder fails | Check the selected IFS route, path authority and File Server or SQL service availability. |
+| A spooled file lists but its image fails | Check Network Print access and the file’s data stream. |
+| A 5250 display fails while SQL works | Check Telnet separately. Try a blank workstation ID if a fixed name is in use. |
+| Password changes fail while ordinary connections work | Check the Signon Server and the profile’s password policy. |
 
-- Enable **TLS** in the connection profile only when the host servers have a certificate assigned in Digital Certificate Manager (DCM) / Service Tools for the `*SERVER` application IDs (QIBM_OS400_QZBS_SVR_*).
-- The client verifies the certificate chain and host name. For self-signed or private-CA certificates either import the CA on the client or use the profile's **Trust any certificate** option (not recommended outside testing).
-- Minimum TLS version is 1.2. The IBM i must have TLS 1.2 enabled in `QSSLPCL` and a matching cipher list in `QSSLCSL`.
-
-## User profile requirements
-
-- Valid, enabled user profile with a password (not `*NONE`) and correct case-handling for the system password level (`QPWDLVL` 0-3 are all supported; levels 2/3 use mixed-case/passphrase).
-- Authority to the objects used (e.g. `*USE` to QSYS2 SQL services, spooled files, IFS paths).
-- The profile must not be disabled (`*DISABLED`) or have an expired password.
-- Check `QPWDLVL`, and for IFS access make sure the host's `QZLSFILE`/file server is not restricted via exit programs (`WRKREGINFO` exit points `QIBM_QPWFS_FILE_SERV`, `QIBM_QZDA_*`, `QIBM_QZRC_RMT`, `QIBM_QZSO_SIGNON`). An exit program rejecting the request shows up as a connect or authority failure.
-
-## Troubleshooting
-
-| Symptom | Likely cause / check |
-|---|---|
-| "the IBM i does not offer as-xxx (is the host server started? STRHOSTSVR)" | Server not started: `STRHOSTSVR SERVER(*xxx)`. |
-| Timeout / connection refused to 8475 or 8471 | Server not started, firewall, or wrong host name. From a terminal: `nc -vz host 449` then `nc -vz host 8475`. |
-| Connects but IFS list or spool images fail | `*FILE` (8473) or `*NETPRT` (8474) not started/blocked. |
-| TLS error / certificate unknown | No certificate assigned to the host server in DCM, or self-signed (use Trust any certificate for testing). |
-| Sign-on error (password incorrect / expired / disabled) | Check `DSPUSRPRF`; the app reports the host sign-on return code. |
-| Sign-on exchange code 0100 / 0104-0108 (for example 0106 NLV not installed) | Warnings only; the connection continues. |
-| Works with other tools but not iDive | iDive needs `*RMTCMD` and `*DATABASE` specifically; `*SIGNON` alone is not enough. |
+For a support request, include the iDive version, operating system, IBM i release,
+affected feature and message ID. Remove credentials, identifying host details and
+customer data before sharing logs or screenshots.

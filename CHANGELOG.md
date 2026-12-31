@@ -1,5 +1,75 @@
 # Changelog
 
+## 1.1.2 — 30 December 2026
+
+### iDive v2.0 Beta
+
+The shared beta period ends February 14, 2027, Chicago time. The app
+remains usable afterward and checks for updates on startup. Report problems
+through **Help → Report an Issue**.
+
+### Editor and Command Entry
+
+- **Save As** preserves source change dates (`SRCDAT`) on unchanged lines
+  when saving to another member. New and edited lines get the IBM i date.
+- When the host and local SQL scripts differ at startup, choose **Copy
+  From Host into iDive SQL Scripts**, **Copy From Host into new file/tab**
+  or **Ignore**. Ignore remains the default.
+- Edit source members, IFS files and local files side by side. Use Source
+  Explorer to find and compare members. Inspect files, keys, fields and
+  references in Object Explorer.
+- Use **Change Library List** for the active Editor and explorers or for
+  the job selected in Command Entry. Opt in to remember defaults for that
+  connection. Choose **Compiler Settings** for compile-time libraries, SQL
+  settings, object replacement and IFS include paths.
+- Browse schemas and columns, insert field names and generate SELECT,
+  INSERT, UPDATE or MERGE statements. Choose At Cursor, At EOF or New Tab.
+- Copy rectangular blocks of source text and paste over fixed columns.
+  Copy an SQL statement or CL command to Command Entry for review.
+- Open **Row Details…** to read a wide result vertically. Select a joblog
+  message ID for the complete message and second-level text.
+- Use Command Entry to run CL, CALL and SQL, prompt with F4, choose a job,
+  retrieve commands and view the last spooled file automatically.
+- Compile source, review Auto Build steps and jump from compiler diagnostics
+  to the source line. Choose which library list a build should use.
+- Use Save All, split editors, compare member history, search in files
+  and prompt CL in a separate editor tab. Java and Rust syntax highlighting
+  are available.
+- Command Entry offers a green-screen theme, command lookup, a status
+  line and optional compiler diagnostics. CL and SQL in the same supported
+  job can share job-scoped overrides.
+- Fixed CPF5715 for direct source file searches using `*LIBL` and
+  `*USRLIBL`. Duplicate names follow the current and user library order.
+
+### 5250 display and help
+
+- Choose **View → 5250** to try the optional terminal. Use **+** or the
+  Configuration gear to save and connect a session. AutoConnect, Bypass
+  Signon and Auto-Reconnect are independent choices. A clean host close
+  ends the session.
+- Import supported ACS display sessions, rearrange or detach session tabs,
+  map keys, copy rectangular areas and use function-key hotspots. Settings
+  include type ahead, fonts and colors. Use Clean Mode to hide toolbars.
+  Bidi display support and NPTUI are experimental.
+- Open **Help → iDive User Guide** for the [guide](USER_GUIDE.md)
+  or [download the PDF](iDive-User-Guide.pdf).
+
+### IFS, printing and operations
+
+- Preview CSV, images and ZIP directories in the IFS. Browse hex and text
+  together, compare offsets and inspect line endings.
+- Inspect job, object and record locks, display another job's QTEMP objects,
+  and investigate message waits. Configure local printer output and manage
+  print writers and spooled files.
+- IFS folders load progressively. Search by name, size, dates, type or
+  CCSID. Changes directly in the IFS root are disabled by default.
+- Open large ZIP directories and PDFs, extract ZIP entries, create archives
+  and track transfers. Use a shared horizontal scrollbar in hex Line Mode.
+- Inspect and change spooled file properties. Choose viewer paper colors,
+  preview supported AFP images and check progress during bulk deletion.
+- Admin includes Sys Status and Service Info. Use Print Devices to
+  inspect device descriptions, control writers and respond to inquiries.
+
 ## 1.1.0 - 16 December 2026
 
 ### Added

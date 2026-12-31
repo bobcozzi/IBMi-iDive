@@ -1,12 +1,27 @@
 # iDive for IBM i
 
-A desktop SQL and CL client for IBM i by Bob Cozzi. iDive continues the
-IBMi-RUNSQL product line (last release 2.0.7) under a new name, starting at
-version 1.0.0.
+Use iDive to work with IBM i source members, run SQL and CL, compile
+programs, browse the IFS, review spooled files and open a 5250 session.
+The desktop app connects directly to IBM i without Java. Bob Cozzi
+develops iDive as the successor to IBMi-RUNSQL.
+
+**[Read the User Guide](USER_GUIDE.md)** · **[Download the PDF](iDive-User-Guide.pdf)** · [IBM i host requirements](HOST_REQUIREMENTS.md) · [Release notes](CHANGELOG.md)
 
 This public repository contains release downloads, user information, and the
 changelog. Application source code and ongoing development are maintained in a
 private repository.
+
+## iDive v2.0 Beta
+
+Desktop version **1.1.2** previews iDive 2.0. Use **Check for Updates**
+on a supported installation or choose your platform below. The beta period
+runs January 1 through February 14, 2027, Chicago time. Installing a later
+1.1.x update keeps the same end date. Afterward, iDive remains usable,
+shows **Expired License** and checks for an update at each desktop launch.
+
+To send feedback, use **Help → Report an Issue** or the
+[issue tracker](https://github.com/bobcozzi/IBMi-iDive/issues).
+Please remove credentials, system names and confidential data from examples.
 
 ## Downloads
 
@@ -15,14 +30,14 @@ Download installers and executables from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.1.0 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.0-macos)                  |
-| Windows, x64         | [1.1.0 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.0-windows)              |
-| Linux, x64           | [1.1.0 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.0-linux)                  |
+| macOS, Apple Silicon | [1.1.2 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.2-macos)                  |
+| Windows, x64         | [1.1.2 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.2-windows)              |
+| Linux, x64           | [1.1.2 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.2-linux)                  |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 ### Windows installation and updates
 
-Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.0-windows/IBMi-iDive-1.1.0-windows-x64.msi).
+Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.2-windows/IBMi-iDive-1.1.2-windows-x64.msi).
 Close iDive, run the MSI and launch **IBMi-iDive** from the Start menu.
 The installer works for your Windows account. Microsoft Edge WebView2
 Evergreen Runtime is required.
@@ -48,54 +63,83 @@ The Linux archive was built on Ubuntu 24.04 and requires GTK 4 and WebKitGTK
 with the WebKit sandbox disabled for the CI environment; normal desktop and
 IBM i connectivity testing have not yet been completed.
 
-iPad downloads and updates are available through the [Apple App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973); no IPA is distributed through GitHub.
+**Saving passwords on Linux** requires an unlocked Secret Service provider
+on the user session's D-Bus. On Ubuntu, install GNOME Keyring with
+`sudo apt install gnome-keyring` if you don't already have a provider.
+Sign out and back in, then check that the login keyring is unlocked.
+Under WSL, the Linux build still needs a Linux keyring. You can leave
+**Save password** off and enter your password manually. The Linux archive
+includes troubleshooting steps in `README.md`.
+
+The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) has a separate release schedule. The 1.1.2 beta downloads and guide cover desktop. No IPA is distributed through GitHub.
 
 <p align="center">
   <img src="media/iDive-splash.png" alt="iDive for IBM i" width="720">
 </p>
 
-## Features
+## Start here
 
-- SQL scripts and results, CL commands and prompting, result exports, and SQL
-  INSERT/UPDATE copy.
-- Connection-scoped SQL variables, positional/named bind values, and prompts
-  for missing values. These substitute SQL text locally, not prepared parameters.
-- Per-connection SQL isolation and autocommit settings. Defaults are `*NONE`
-  and autocommit on; profile changes apply to subsequent connections only.
-  For manual transactions, explicitly `COMMIT` or `ROLLBACK` before disconnecting.
-- Spooled files (SCS and AFPDS viewing), IFS browsing, message queues and
-  inquiry replies, and Admin panels.
-- Auto Recall of the editor session, saved to the IBM i IFS (`/iDive` folder in
-  your home directory) or to the local PC only. With several connections to
-  the same host, only the first uses the host copy; the others keep local
-  scripts, and Connections > Load Script from Host pulls the host script in on
-  demand.
-- Auto-refresh for Admin views and Message queues, and a kiosk (fullscreen)
-  mode that shows only the list, for example *MSGW messages or job queues with
-  jobs waiting.
-- Export and import your connections, settings, and statement history through
-  the IBM i home folder to set up another PC or iPad. Saved passwords are not
-  exported.
-- Connects directly to IBM i with Go. Java is not required.
+1. Connect with your IBM i host name, user profile and the TLS setting your administrator recommends.
+2. In **Editor**, run `SELECT CURRENT SERVER FROM SYSIBM.SYSDUMMY1;` to verify the connection. Look for one row in **Results**.
+3. Right-click the **Output Panel** button and choose **Show Command Entry** if its tab is missing. Type `DSPLIBL` and press F4 to try the CL prompter.
+4. For an interactive display, choose **View → 5250**. Both 5250 and Admin start hidden. Enable them in **Settings → Startup Panels** to keep them visible.
 
-Host feature availability depends on IBM i release, PTF levels, configuration,
-and authority.
+## What would you like to do?
+
+| Task | Start in |
+| --- | --- |
+| [Import ACS profiles and 5250 sessions](USER_GUIDE.md#connections-and-acs-import) | Connections → Import… |
+| [Create an SQL script and set up Auto Recall](USER_GUIDE.md#source-and-sql-scripts-editor) | Editor → Show SQL Scripts |
+| [Find, edit and compare members](USER_GUIDE.md#source-members-and-the-editor) | Editor → Source Explorer |
+| [Save a member and keep its change dates](USER_GUIDE.md#saving-source-and-change-dates) | Editor → File → Save As… |
+| [Run one statement or a batch](USER_GUIDE.md#running-sql-scripts) | Editor → Run Selected, Run to End or Run All |
+| [Generate SQL and explore results](USER_GUIDE.md#sql-and-result-rows) | Object Explorer → Schemas |
+| [Change a job’s library list](USER_GUIDE.md#jobs-and-library-lists) | Editor or Command Entry → Change Library List |
+| [Prompt CL or retrieve a command](USER_GUIDE.md#command-entry) | Output Panel → Command Entry |
+| [Compile and jump to an error](USER_GUIDE.md#compiling-and-building) | Editor → Compiler Settings |
+| [Set up a terminal](USER_GUIDE.md#starting-a-5250-session) | View → 5250 |
+| [Find files, inspect ZIPs and view hex](USER_GUIDE.md#ifs-files-and-archives) | IFS Files |
+| [Inspect output or change its properties](USER_GUIDE.md#spooled-files) | Spooled Files |
+| [Investigate a waiting job](USER_GUIDE.md#messages-and-active-jobs) | Messages or Admin → Active Jobs |
+| [Connect a local printer](USER_GUIDE.md#printer-configuration) | Admin → Printer Config |
+
+For the same guide from the desktop app, choose **Help → iDive User Guide**.
+Host feature availability depends on IBM i release, PTF levels, configuration and authority.
+
+## Rectangular copy and paste in the Editor
+
+| Platform | Select a rectangle | Copy | Paste | Undo |
+| --- | --- | --- | --- | --- |
+| Windows and Linux | Hold **Alt** and drag with the left mouse button | **Ctrl+C** | **Ctrl+V** | **Ctrl+Z** |
+| Mac | Hold **Option (⌥)** and drag | **⌘C** | **⌘V** | **⌘Z** |
+
+For example, drag across a column of RPG field names and copy it. Open the
+destination member in the same iDive window, click the top-left corner of
+the destination block, and paste. Each row overwrites the selected width,
+including any spaces you copied. Text to the right stays in place. One
+Undo restores the whole block.
+
+For text copied from another window or application, right-click in the
+Editor and choose **Paste as Columns**.
 
 ## Multiple Connections and Auto Recall
 
-Auto Recall keeps the SQL/CL script for each connection between sessions.
+In **Connections → Auto Recall**, enable **Recall Last SQL/CL Script** for
+the working **SQL Script** tab. iDive saves changes on disconnect, reconnect
+or normal exit. Use **File → Save** for an immediate save.
 
-- The first connection to a host and user saves its script on the IBM i host
-  (`/iDive` folder in your home directory) and loads it when you connect. If
-  the host has no saved script, the copy on your PC is used.
-- If you open a second connection to the same host, the last saved script is
-  not loaded from the host. Each additional connection keeps its own script
-  on your PC and starts empty when it has none.
-- To pull the host's saved script into a connection on demand, choose
-  Connections > Load Script from Host.
-- Disconnect and Reconnect, also on the Connections menu, apply to the active
-  connection. Disconnect asks for confirmation unless disabled in settings;
-  a reconnect keeps its connection number.
+- **Host IBM i IFS and Local PC** keeps a local copy and a copy in the
+  `iDive` folder under your IBM i home directory for the first connection to
+  the host. Additional connections to that host use local copies.
+- **Local File (PC only)** keeps the working script on this computer.
+- Use **Connections → Load Script from Host** to retrieve a host copy on demand.
+- Use **Save** to write edits back to a source member or named IFS file.
+  See [Saving source and change dates](USER_GUIDE.md#saving-source-and-change-dates)
+  before making a copy.
+
+Disconnect and Reconnect on the Connections menu apply to the active
+connection. Disconnect asks for confirmation unless disabled in Settings.
+A reconnect keeps its connection number.
 
 ## Requirements
 
@@ -116,12 +160,11 @@ The earlier releases remain at
 
 ## Release History
 
-See [CHANGELOG.md](CHANGELOG.md). Binaries are distributed as release assets,
-not committed to the repository's Git tree.
+See the [changelog](CHANGELOG.md). Download application binaries from GitHub Releases.
 
 ## Privacy
 
-See the [privacy policy](PRIVACY.md). iDive sends your data only to the IBM i systems you connect to.
+See the [privacy policy](PRIVACY.md). Desktop update checks and online help use GitHub. Review any examples you choose to post publicly.
 
 ## Source Availability
 
