@@ -2,7 +2,7 @@
 
 [User Guide](USER_GUIDE.md) · [Downloads](README.md#downloads)
 
-For desktop 1.1.2, start with the Remote Command and Database host servers.
+For desktop 1.1.3, start with the Remote Command and Database host servers.
 Ask your IBM i administrator which host name, TLS setting and services to
 use. Each additional feature below uses its own service. An SQL connection
 can work even when a display or printer cannot connect.
@@ -19,10 +19,22 @@ can work even when a display or printer cannot connect.
 | Interactive 5250 display and virtual printer sessions | Telnet | 23 | 992 |
 
 These are the default ports. See [IBM’s TCP/IP port reference](https://www.ibm.com/support/pages/tcpip-ports-required-ibm-i-access-and-related-functions).
-iDive looks up host server names through the mapper on TCP 449 and
-falls back to their default ports if lookup fails. For TLS, the lookup
-uses the secure service name, such as `as-database-s`. The built-in 5250
-display and printer clients use the standard Telnet ports directly.
+
+In **Connections → Security and Ports**, expand **Server Port Assignment**.
+With `*AUTO`, iDive asks the Server Mapper (normally TCP 449) for each
+host service and falls back to its standard port if lookup fails. With TLS,
+it asks for the secure service name, such as `as-database-s`. Enter a port
+from 1 through 65535 to bypass lookup for that service.
+
+**Telnet TLS** controls both 5250 displays and virtual printers.
+`*CONNECTION` follows **Secure (TLS)**. Use `*ON` or `*OFF` for a separate
+choice. **Telnet Port** uses 992 with TLS or 23 without it when set to
+`*AUTO`. Telnet does not use the mapper. Changing a port leaves TLS unchanged.
+Explicit ports stay fixed when you switch TLS modes.
+
+Clear an individual port to return to `*AUTO`. **Reset ports to defaults**
+restores automatic selection for all ports and keeps both TLS choices.
+Save the connection and reconnect.
 
 ## Before connecting
 

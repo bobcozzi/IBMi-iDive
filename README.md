@@ -13,7 +13,7 @@ private repository.
 
 ## iDive v2.0 Beta
 
-Desktop version **1.1.2** previews iDive 2.0. Use **Check for Updates**
+Desktop version **1.1.3** previews iDive 2.0. Use **Check for Updates**
 on a supported installation or choose your platform below. The beta period
 runs January 1 through February 14, 2027, Chicago time. Installing a later
 1.1.x update keeps the same end date. Afterward, iDive remains usable,
@@ -30,14 +30,14 @@ Download installers and executables from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.1.2 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.2-macos)                  |
-| Windows, x64         | [1.1.2 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.2-windows)              |
-| Linux, x64           | [1.1.2 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.2-linux)                  |
+| macOS, Apple Silicon | [1.1.3 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.3-macos)                  |
+| Windows, x64         | [1.1.3 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.3-windows)              |
+| Linux, x64           | [1.1.3 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.3-linux)                  |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 ### Windows installation and updates
 
-Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.2-windows/IBMi-iDive-1.1.2-windows-x64.msi).
+Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.3-windows/IBMi-iDive-1.1.3-windows-x64.msi).
 Close iDive, run the MSI and launch **IBMi-iDive** from the Start menu.
 The installer works for your Windows account. Microsoft Edge WebView2
 Evergreen Runtime is required.
@@ -71,7 +71,7 @@ Under WSL, the Linux build still needs a Linux keyring. You can leave
 **Save password** off and enter your password manually. The Linux archive
 includes troubleshooting steps in `README.md`.
 
-The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) has a separate release schedule. The 1.1.2 beta downloads and guide cover desktop. No IPA is distributed through GitHub.
+The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) has a separate release schedule. The 1.1.3 beta downloads and guide cover desktop. No IPA is distributed through GitHub.
 
 <p align="center">
   <img src="media/iDive-splash.png" alt="iDive for IBM i" width="720">
@@ -89,19 +89,24 @@ The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id
 | Task | Start in |
 | --- | --- |
 | [Import ACS profiles and 5250 sessions](USER_GUIDE.md#connections-and-acs-import) | Connections → Import… |
+| [Set host and Telnet ports](HOST_REQUIREMENTS.md#services-by-task) | Connections → Security and Ports |
 | [Create an SQL script and set up Auto Recall](USER_GUIDE.md#source-and-sql-scripts-editor) | Editor → Show SQL Scripts |
 | [Find, edit and compare members](USER_GUIDE.md#source-members-and-the-editor) | Editor → Source Explorer |
 | [Save a member and keep its change dates](USER_GUIDE.md#saving-source-and-change-dates) | Editor → File → Save As… |
+| [Find changes by date](USER_GUIDE.md#finding-changes-and-inspecting-objects) | Editor → Find → SRCDAT |
+| [View or edit a data area](USER_GUIDE.md#finding-changes-and-inspecting-objects) | Object Explorer → Objects |
 | [Run one statement or a batch](USER_GUIDE.md#running-sql-scripts) | Editor → Run Selected, Run to End or Run All |
 | [Generate SQL and explore results](USER_GUIDE.md#sql-and-result-rows) | Object Explorer → Schemas |
 | [Change a job’s library list](USER_GUIDE.md#jobs-and-library-lists) | Editor or Command Entry → Change Library List |
 | [Prompt CL or retrieve a command](USER_GUIDE.md#command-entry) | Output Panel → Command Entry |
 | [Compile and jump to an error](USER_GUIDE.md#compiling-and-building) | Editor → Compiler Settings |
 | [Set up a terminal](USER_GUIDE.md#starting-a-5250-session) | View → 5250 |
+| [Copy or save a 5250 screen](USER_GUIDE.md#5250-watermarks-and-screen-captures) | 5250 → Capture screen as… |
 | [Find files, inspect ZIPs and view hex](USER_GUIDE.md#ifs-files-and-archives) | IFS Files |
 | [Inspect output or change its properties](USER_GUIDE.md#spooled-files) | Spooled Files |
 | [Investigate a waiting job](USER_GUIDE.md#messages-and-active-jobs) | Messages or Admin → Active Jobs |
-| [Connect a local printer](USER_GUIDE.md#printer-configuration) | Admin → Printer Config |
+| [Connect a local printer](USER_GUIDE.md#printer-configuration) | Peripherals → Printers |
+| [Try signature capture](USER_GUIDE.md#signature-capture) | Peripherals → Signature Capture |
 
 For the same guide from the desktop app, choose **Help → iDive User Guide**.
 Host feature availability depends on IBM i release, PTF levels, configuration and authority.

@@ -1,34 +1,37 @@
 # iDive for IBM i User Guide
 
-**Desktop 1.1.2** introduces the iDive v2.0 Beta for macOS, Windows and Linux.
+**Desktop 1.1.3** is part of the iDive v2.0 Beta for macOS, Windows and Linux.
 Use this guide from **Help → iDive User Guide** or [download the PDF](iDive-User-Guide.pdf).
 
-Start with a read-only query, then try the chapters that match your work. Examples use IBM sample data where available. Replace `MYLIB`, `MYSRC` and `PICKLES` with names on your test system.
+Start with a read-only query. For the examples, substitute names from your test system for `MYLIB`, `MYSRC` and `PICKLES`.
 
 1. [First connection and query](#first-connection-and-query)
 2. [Connections and ACS import](#connections-and-acs-import)
 3. [Source and SQL Scripts Editor](#source-and-sql-scripts-editor)
 4. [Source members and the Editor](#source-members-and-the-editor)
 5. [Saving source and change dates](#saving-source-and-change-dates)
-6. [Running SQL scripts](#running-sql-scripts)
-7. [SQL and result rows](#sql-and-result-rows)
-8. [Jobs and library lists](#jobs-and-library-lists)
-9. [Command Entry](#command-entry)
-10. [Compiling and building](#compiling-and-building)
-11. [Starting a 5250 session](#starting-a-5250-session)
-12. [5250 keys and screen settings](#5250-keys-and-screen-settings)
-13. [IFS files and archives](#ifs-files-and-archives)
-14. [Spooled files](#spooled-files)
-15. [Messages and active jobs](#messages-and-active-jobs)
-16. [Printer configuration](#printer-configuration)
-17. [Troubleshooting and updates](#troubleshooting-and-updates)
+6. [Finding changes and inspecting objects](#finding-changes-and-inspecting-objects)
+7. [Running SQL scripts](#running-sql-scripts)
+8. [SQL and result rows](#sql-and-result-rows)
+9. [Jobs and library lists](#jobs-and-library-lists)
+10. [Command Entry](#command-entry)
+11. [Compiling and building](#compiling-and-building)
+12. [Starting a 5250 session](#starting-a-5250-session)
+13. [5250 keys and screen settings](#5250-keys-and-screen-settings)
+14. [5250 watermarks and screen captures](#5250-watermarks-and-screen-captures)
+15. [IFS files and archives](#ifs-files-and-archives)
+16. [Spooled files](#spooled-files)
+17. [Messages and active jobs](#messages-and-active-jobs)
+18. [Printer configuration](#printer-configuration)
+19. [Signature capture](#signature-capture)
+20. [Troubleshooting and updates](#troubleshooting-and-updates)
 
 ## First connection and query
 
 ### Connect to your IBM i
 
 1. Choose the [desktop download](README.md#downloads) for your computer. Install the macOS app from the DMG, use the Windows MSI, or follow the instructions in the Linux archive. The iPad edition has a separate release schedule.
-2. In Quick Connect, enter the host name, user profile and password. Match **Secure TLS** to the service your administrator has configured. For a first test, leave Default Schema blank unless your site uses a particular schema.
+2. In Quick Connect, enter the host name, user profile and password. Choose the **Secure TLS** setting your administrator recommends. For a first test, leave Default Schema blank unless your site uses a particular schema.
 3. Choose **Connect**. Check the active connection tab before you start typing. Each connection has its own jobs, open files and results.
 
 ### Run a read-only test
@@ -58,15 +61,21 @@ The buttons beside the connection tabs follow the active panel. In the Editor th
 3. Read **Notes** before importing. **Connection only** means the host profile can be created but the display settings could not be transferred. Check the workstation ID and code page.
 4. Import the selected rows. Open the new connection and review **5250 Sessions**. Each imported display creates a new connection. Existing connections remain in place.
 
-Supported settings include workstation ID patterns, supported code pages, primary display colors and text watermarks. Printer sessions, passwords, single sign-on settings, macros and certificates stay in ACS. **Bypass Signon** starts off.
+iDive imports workstation ID patterns, compatible code pages, display colors, text watermarks and Telnet port settings. Printer sessions, passwords, single sign-on settings, macros and certificates stay in ACS. **Bypass Signon** starts off.
+
+### Set ports for this connection
+
+Open **Connections → Security and Ports**. **Secure (TLS)** applies to host services. **Telnet TLS** applies to 5250 displays and printers. Leave it at `*CONNECTION` to follow Secure (TLS), or choose `*ON` or `*OFF` independently. With `*OFF`, Telnet traffic is unencrypted.
+
+**Telnet Port** uses 992 with TLS or 23 without it when set to `*AUTO`. For a secure display on port 10992, choose `*ON` and enter `10992`. A port number alone does not enable TLS.
+
+Expand **Server Port Assignment** to override individual host services. With `*AUTO`, iDive asks the Server Mapper and falls back to the standard port. An explicit port stays fixed even if you change TLS. Clear it to restore `*AUTO`. Save and reconnect. See [IBM i host requirements](HOST_REQUIREMENTS.md) for the port table.
 
 ### Move settings between computers
 
-In **Settings**, find **Connections, Settings & History**. Choose **Save Connections and Settings to Host** on the original computer. On the other computer, connect to the same IBM i with the same profile and use **Import Connections and Settings from Host**. Import merges profiles and history, and replaces application settings except local folder paths. Check the reported connections and 5250 session counts. Enter passwords separately.
+In **Settings**, find **Connections, Settings & History**. Choose **Save Connections and Settings to Host** on the original computer. On the other computer, connect to the same IBM i with the same profile and use **Import Connections and Settings from Host**. Import merges profiles and history. It replaces application settings but keeps local folder paths. Check the reported connections and 5250 session counts. Enter passwords separately.
 
-### Bring back your SQL script
-
-To carry your working SQL script between computers, choose **Host IBM i IFS and Local PC** in the connection’s **Auto Recall** settings. The next chapter explains which tab uses the host copy and how to compare two versions safely.
+To share your working script, choose **Host IBM i IFS and Local PC** in **Auto Recall**. The next chapter explains how to compare copies.
 
 ## Source and SQL Scripts Editor
 
@@ -108,7 +117,7 @@ Choose **Copy From Host into new file/tab** to compare the two. **Copy From Host
 
 ### Open an IFS or PC file
 
-Choose **IFS files** in Source Explorer and double-click a file. For a PC file, use **File → Open… → This computer**. Open also accepts an IFS path or a library, source file and member.
+Choose **IFS files** in Source Explorer and double-click a file. For a PC file, use **File → Open… → This computer**. The **Open** dialog also accepts an IFS path or a library, source file and member.
 
 ### Check a field before you use it
 
@@ -118,7 +127,7 @@ Use **References** to check the objects named in your source. Dynamic SQL can hi
 
 ### Prompt, edit and save
 
-Place the cursor on a CL command and press **F4**. The prompter opens in a separate tab. Review parameters and accept to return the formatted command to the member. Cancel leaves the command alone. In CL source, **Shift+Enter** splits the current line.
+Place the cursor on a CL command and press **F4**. The prompter opens in a separate tab. Review the parameters. Press Enter to return the formatted command to the member, or cancel to leave it unchanged. In CL source, **Shift+Enter** splits the current line.
 
 Use **File → Save All** to save modified tabs on this connection. Check the Editor status line for errors.
 
@@ -144,7 +153,7 @@ Use `*CREATE` for a new member. It fails if the member exists. `*REPLACE` **clea
 
 ### See which lines changed
 
-Right-click a member tab and choose **Show Source Change Dates**. This displays the IBM i change date (`SRCDAT`) beside each record. You can hide the dates and iDive will still track them.
+Right-click a member tab and choose **Show Source Change Dates**. This displays the IBM i change date (`SRCDAT`) beside each record. iDive tracks dates even when you hide them.
 
 Unchanged lines keep their dates when saved to the same member, even if you insert lines above them. New or edited records get the IBM i date at save time. Undated lines stay undated until edited. In fixed-format source, leading spaces count. Trailing padding is ignored.
 
@@ -153,6 +162,32 @@ Unchanged lines keep their dates when saved to the same member, even if you inse
 - **Another member.** Use **Save As… → Save to source member** and enter a new member name. Unchanged lines keep their dates. To assign the current IBM i date to every line in a copy, right-click the tab, choose **Duplicate** and uncheck **Retain change dates** when saving.
 - **PC copy.** When you save `PICKLES.rpgle` to your PC, keep `PICKLES_RPGLE_CHG_DATES.json` beside it. Move both together. Reopen the source in iDive to carry its dates back to a member. If another editor changes the text, iDive ignores the mismatched dates file.
 - **IFS copy.** A plain IFS text file carries no per-record change dates. Use a duplicate member or the paired PC files when you need that history.
+
+## Finding changes and inspecting objects
+
+### Which lines changed last week?
+
+1. Open an IBM i source member. Choose **Find → SRCDAT** or right-click the source or the date column and choose **Find by Change Date (SRCDAT)…**.
+2. Choose **Between**. Enter `261221` and `261227` to find records changed from December 21 through 27, 2026, including both dates. You can also enter dates as `2026-12-21`. Two-digit years cover 1940 through 2039.
+3. Choose **Find**. Use the arrows to step through matches. **Matches Only** hides other lines and keeps the original line numbers. This view is read-only. **Show All** or closing the search restores the full member. Saving always includes every line.
+
+Use **On**, **Before**, **After**, **On or before** or **On or after** for a single date. Choose **Undated** for records without a date or **Unsaved changes** to review work in progress.
+
+### Which service programs does a program use?
+
+Open **Object Explorer → Objects**. Search for a program or service program and expand it. **Service programs** counts the visible bindings. An asterisk indicates omitted QSYS references. iDive hides the branch if no entries remain. Expand **Attributes** to check the creation system and IBM i version when available.
+
+### Inspect or change a data area
+
+Search for `*DTAARA` and choose **View Data Area…**. The dialog opens read-only. Select **Value** or **Hex** before choosing **Edit**. Resize the dialog for long values.
+
+| Type | How to enter a value |
+| --- | --- |
+| Character | Short text is padded with blanks. In Hex, enter two digits for every byte. Some values can only be edited in Hex. |
+| Decimal | Use a period for the decimal point. `Dec(7, 2)` allows seven digits, two of them fractional. |
+| Logical | Choose 0 for false or 1 for true. |
+
+**Save** updates the host and verifies the result. If someone else changed the data area, refresh and review the current value before trying again.
 
 ## Running SQL scripts
 
@@ -208,11 +243,11 @@ Double-click column names to insert them at the cursor with commas. Use the gene
 
 | Choice | Destination |
 | --- | --- |
-| At Cursor | Inside an existing statement, iDive inserts after it. It supplies a missing final semicolon if needed. |
+| At Cursor | If the cursor is inside a statement, iDive inserts the new SQL after that statement and adds a missing semicolon. |
 | At EOF | The end of the current SQL tab. |
 | New Tab | A separate tab for each generated statement. |
 
-Generated INSERT, UPDATE and MERGE statements are drafts. Check the target, parameter markers, source rows and matching keys. For UPDATE, first test the intended condition in a SELECT before replacing the `WHERE 1 = 0` guard.
+Generated INSERT, UPDATE and MERGE statements are drafts. Check the target, parameter markers, source rows and matching keys. For UPDATE, test the intended condition in a SELECT before replacing the `WHERE 1 = 0` guard.
 
 If you use manual transactions, issue `COMMIT` or `ROLLBACK` in the same job before disconnecting. Check the connection’s transaction settings before running changes.
 
@@ -252,7 +287,7 @@ For CL in the Editor, look under **Connections → CL Support → CL Processing*
 Open **Editor → Output Panel → Command Entry**. If the tab is missing, right-click the Output Panel button beside the connection tabs and choose **Show Command Entry**. Choose the **Job** before running a command. New connections start with CmdEntry.
 
 1. Turn on **Auto Last** if you want to see newly created printed output. The green dot means it is on.
-2. Type `DSPLIBL` and press **Enter**. In a server job, a display command may produce a spooled file. When a successful CL command creates one, Auto Last opens the newest one. **Last SPLF** opens the last listing on demand.
+2. Type `DSPLIBL` and press **Enter**. In a server job, a display command may produce a spooled file. Auto Last opens the newest file from a successful CL command. SQL skips this check. **Last SPLF** opens the last listing on demand.
 3. Type `CHGLIBL` with no parameters and press **F4** to inspect the selected job’s list. Cancel to leave it alone. Accepting the prompt puts the command back in the input area for review.
 
 The status line shows a completion message or the first error. Click a message ID for details. Click an earlier command to retrieve it without running it. Right-click the command to copy its text, copy the job ID or open that job’s log.
@@ -268,7 +303,7 @@ Type `WRKJOB*` and press F4 to list commands beginning with WRKJOB, including th
 | F9 / F8 | Retrieve the previous / next command. |
 | F10 | Display the selected job’s joblog. |
 
-For CL, CALL or a single SQL SELECT, CREATE or DROP, you can also use **Copy to Command Entry** from the Editor. A nonempty draft gives you a choice to insert before, add after, replace or cancel. Review the draft before pressing Enter.
+For CL, CALL or a single SQL SELECT, CREATE or DROP, you can also use **Copy to Command Entry** from the Editor. If the input area already contains text, insert before it, add after it, replace it or cancel. Review the draft before pressing Enter.
 
 ## Compiling and building
 
@@ -288,7 +323,7 @@ Save your source first. Check the target object and library before running any c
 
 Open the **Compiler Settings** gear. On **Library List**, choose **Compiler Job** to use that job’s live list, **Editor Job** to use the Editor’s list or **Custom** to supply a separate list. Use **Additional Compile-time Libraries** for dependencies that only need to be present during compilation. Existing entries keep their positions.
 
-**SQL Processor** controls SQL defaults. **Compiler Options** includes target library and replacement behavior. **IFS Include Paths** shows examples for each language.
+**SQL Processor** controls SQL defaults. Use **Compiler Options** for the target library and replacement rules. **IFS Include Paths** shows examples for each language.
 
 ### Review the build and locate errors
 
@@ -316,9 +351,9 @@ All three start off for new sessions. Retry delays are 2, 5, 10, 20 and then 30 
 
 ### Use more than one display
 
-**Run the Same** opens a second session with similar settings. For predictable device names, `DEV*` requests DEVA, DEVB and so on. `DEV*==` adds two variable positions for name collisions. A resolved ID is limited to ten characters. To associate a printer, connect it in **Printer Config** first, then select it in the display configuration before you connect.
+**Run the Same** opens a second session with similar settings. For predictable device names, `DEV*` requests DEVA, DEVB and so on. `DEV*==` adds two variable positions for name collisions. A resolved ID is limited to ten characters. To associate a printer, connect it in **Peripherals → Printers** first, then select it in the display configuration before you connect.
 
-Drag tabs to rearrange them. Use the outward arrow to detach a display. Close the detached window to return it to the tab. To finish, use `SIGNOFF` in the interactive job. **End Connection** closes one display. The main **Disconnect** closes all its displays, including detached ones.
+Drag tabs to rearrange them. Use the outward arrow to detach a display. Close the detached window to return it to the tab. To finish, use `SIGNOFF` in the interactive job. **End Connection** closes one display. The main **Disconnect** button closes every display on that connection, including detached ones.
 
 ## 5250 keys and screen settings
 
@@ -328,6 +363,7 @@ Drag tabs to rearrange them. Use the outward arrow to detach a display. Close th
 | --- | --- |
 | Enter | Send Enter to the host. |
 | Numeric keypad Enter or Ctrl+Enter | Field Exit. |
+| Numeric keypad + / - | Field Plus / Field Minus. |
 | F1 through F12 | Send the corresponding function key. Add Shift for F13 through F24. |
 | Esc / Shift+Esc | Attention / System Request. |
 | Ctrl pressed and released alone | Reset. |
@@ -341,9 +377,35 @@ Drag across the display and copy with **Command+C** on Mac or **Ctrl+C** on Wind
 
 ### Make the display your own
 
-**Settings → Telnet 5250** controls fonts, colors, cursors and keyboard type ahead. The default buffer holds 64 keys. **X Input Locked** can mean a host wait or an input error. Read the message before pressing Reset, which clears pending keys.
+**Settings → Telnet 5250** controls fonts, colors, cursors and keyboard type-ahead. The default buffer holds 64 keys. **X Input Locked** can mean a host wait or an input error. Read the message before pressing Reset, which clears pending keys.
 
 For system-specific colors or a watermark, use **Connections → 5250 Shared Attributes**. The watermark identifies the original connection. After a nested TELNET or passthrough, verify the system on the host screen. Use **Clean Mode** to hide the upper toolbars. The key strip has a separate visibility button.
+
+## 5250 watermarks and screen captures
+
+### Identify the session
+
+Use **Settings → Telnet 5250** for your usual watermark. For a different layout on one system, open **Connections → 5250 Shared Attributes** and choose **Customize**.
+
+Choose any combination of system name, user profile, connection name, host address, date and time. Select a corner and a slope. Leave the font size blank to scale automatically or enter 8 to 96 points. Long labels shrink to fit.
+
+The clock shows local time. **User Profile** identifies the iDive connection even if you signed on to the display with a different profile. After a Telnet hop, check the remote system on the host screen.
+
+### Copy or save the full screen
+
+Click the **5250** monitor icon beside Keyboard mapping to copy the display as a PNG. To save a file, click the arrow beside the icon, choose **Capture screen as…**, select a format and pick a location.
+
+| Format | When to use it |
+| --- | --- |
+| PNG | Keep text sharp in a screenshot. |
+| JPG | Save a compressed image. |
+| Text | Preserve fixed columns, blank rows and trailing spaces in UTF-8. The suggested file name includes the system and time. |
+| HTML | Keep selectable text, colors, underlining and reverse video in a standalone page. |
+| Markdown | Include a caption and a fixed-width text block in a report or issue. |
+
+Images and HTML include a stamp such as `Captured: 2026-12-31 15:05:09  MYSYS` in the selected corner, even when the live watermark is off.
+
+**Check the whole capture before sharing it.** It includes display rows and columns outside the visible window. Hidden fields, the cursor, selection, live watermark and iDive controls are omitted. To copy only part of the display, drag a rectangle and use the keyboard copy shortcut.
 
 ## IFS files and archives
 
@@ -376,7 +438,7 @@ Choose **Open ZIP Directory** for a large archive. **Up One Folder** moves up wi
 ### Locate the right output
 
 1. In **Spooled Files**, choose the user or output queue and request the list. A queue can contain output from multiple users. Your IBM i authority controls what you can see and change.
-2. Use the live name filter for a known spooled file. Use **Full List Filter** to narrow the displayed rows by other values. Check the job number, user and spooled file number when several names match.
+2. Check **Created By** and **System** beside **Output Queue**. Use the live name filter for a known file. Use **Full List Filter** to narrow the displayed rows by other values. Check the job number, user and spooled file number when several names match.
 3. Right-click and choose **Properties…** to inspect the file. Check the output queue, status and data stream before deciding whether to view, move or release it.
 
 ### Read a listing
@@ -391,10 +453,10 @@ For a report with images or overlays, try the available page or image view. A `*
 | --- | --- |
 | Hold / Release | Prevent printing or allow the writer to pick up the file. A released file may print immediately. |
 | Move | Send the file to another output queue. |
-| Save (Printer Config only) | Keep the file after printing. In Spooled Files, use Change properties… to set `SAVE(*YES)`. Download for a local copy. |
+| Save (Peripherals → Printers) | Keep the file after printing. In Spooled Files, use Change properties… to set `SAVE(*YES)`. Download for a local copy. |
 | Change properties… | Review the populated CHGSPLFA prompt. Run it to apply changes or cancel to leave the file alone. |
 
-For a group operation, check the selected rows first. After changing a queue or status, a file can disappear from the current filter. Clear the filter or check the destination queue before repeating the action.
+For a group operation, check the selected rows first. Changing a file’s queue or status can remove it from the filtered list. Clear the filter or check the destination queue before repeating the action.
 
 ## Messages and active jobs
 
@@ -419,13 +481,13 @@ Choose **Display Library List** to review the job’s search order. **Display Jo
 
 ## Printer configuration
 
-### Choose the right Admin view
+### Find your printers
 
-Use **Print Devices** for IBM i device descriptions, vary status, writers and messages. Use **Printer Config** to associate an IBM i printer with local output on this computer. A saved local mapping and the IBM i device are separate.
+Open **Peripherals → Printers** to connect an IBM i printer to local output. Your existing Printer Config entries are here. If the panel is hidden, enable **Peripherals** under **Settings → Startup Panels**. Use **Admin → Print Devices** for IBM i device descriptions, vary status, writers and messages.
 
 ### Set up a test destination
 
-1. Choose **Admin → Printer Config**. Select an existing configuration or use **+**. Enter a test printer and check the output queue. `*PRINTER` uses the printer name in QUSRSYS. If several queues match, choose the correct library.
+1. Select an existing configuration or use **+**. Enter a test printer and check the output queue. `*PRINTER` uses the printer name in QUSRSYS. If several queues match, choose the correct library.
 2. Choose **Check printer & writer**. Review the device, writer and files in the queue. **My Spooled Files** opens a separate list for your profile.
 3. Select an output mode and destination. Use a dedicated test queue with no pending production work. **Connect printer** and **Start print writer** can process ready output immediately.
 4. Send one known test file. Verify the local result and refresh the queue. If the writer enters MSGW, read the inquiry and check the named message queue before replying.
@@ -440,6 +502,30 @@ Use **Print Devices** for IBM i device descriptions, vary status, writers and me
 For Epson testing, choose a capture destination and set the capture folder. **Preview Epson Capture…** can combine several files for one receipt. Confirm physical output separately.
 
 **Hold writer** pauses the running IBM i writer. **Release writer** resumes it. If a connection breaks during printing, verify what actually printed before releasing or resubmitting a file.
+
+## Signature capture
+
+### Try the on-screen pad
+
+1. Connect to a test system and open **Peripherals → Signature Capture**. Choose **+ New configuration** and name it `Front counter`.
+2. Keep **On-screen pad** and **Test only** selected. Choose **Test capture…**. Draw with the mouse or a touch screen. Try **Clear**, sign again and choose **Accept**.
+3. Change the sample **Request values** and repeat. Test capture uses those values locally. It skips polling and delivery even when you have configured a real destination.
+
+On Windows, the optional **Topaz LCD · SigWeb** adapter requires Topaz SigWeb on the same computer. Physical pad compatibility is still under test. Check pen alignment and button behavior before using a real queue.
+
+### Connect a test transaction
+
+Give each request a unique `REQUEST_ID`. Choose **Manual**, an SQL query or a dedicated IBM i data queue. Open **Variables** to see available names. Use `&REQUEST_ID` in prompts and paths and `:REQUEST_ID` in SQL.
+
+| Destination | What to configure |
+| --- | --- |
+| IFS file | The default path is `/home/iDive/sigcap/&REQUEST_ID.bmp`. **MkDir…** can create missing folders. Capture never overwrites a file. |
+| SQL BLOB | Use an INSERT with one `:SIGNATURE` marker for the image. Use a unique request ID to prevent duplicate rows. |
+| IBM i program | Supply a qualified program name. Its image buffer holds up to 64,000 bytes. |
+
+**Delivery → Image** defaults to 1-bit BMP. The 8-bit grayscale BMP uses 65,878 bytes, so use IFS or a large enough BLOB for that format. JPG, GIF and PNG are also available.
+
+**Capture…** can write to the host when you accept. Use **Start monitor** only after testing. Leave **Remove after successful save** off unless iDive is the sole consumer of a dedicated queue or key. If delivery is uncertain, check the destination before retrying.
 
 ## Troubleshooting and updates
 

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.3 - 31 December 2026
+
+### Editor and Object Explorer
+
+- Find source lines by change date (`SRCDAT`), including date ranges, undated records and unsaved changes. **Matches Only** keeps original line numbers. **Show All** returns to editing.
+- Inspect and edit character, decimal and logical data areas. Switch between Value and Hex, check the definition and verify saved changes.
+- The **Service programs** count excludes QSYS bindings. Empty branches are hidden. **Attributes** groups the creation system and version together.
+
+### Connections and 5250
+
+- Use **Connections → Security and Ports** for separate Telnet TLS settings and individual host server ports. Existing connections keep automatic port selection. ACS imports preserve custom Telnet ports.
+- Copy a full 5250 screen or save it as PNG, JPG, Text, HTML or Markdown. Add the date and time to the live watermark and adjust its font size.
+- Returning to a 5250 window restores keyboard focus. The numeric keypad plus and minus keys now default to Field Plus and Field Minus.
+
+### Peripherals and results
+
+- Local printer configurations have moved to **Peripherals → Printers**. Existing mappings carry over. IBM i print devices and output queues remain in Admin.
+- Try **Peripherals → Signature Capture → Test capture…** with a mouse or touch screen. Configure IFS, SQL BLOB or program delivery. The optional Windows Topaz adapter requires SigWeb. Physical pad testing is still pending.
+- Spooled Files shows the creator and system beside the output queue. Dragging a result column previews its visible cells.
+- Command Entry skips spooled file checks for SQL. Connection logs include service timings. The Markdown preview uses an updated parser.
+
+The desktop beta continues through February 14, 2027, Chicago time. This update keeps the same cutoff. See the [User Guide](https://github.com/bobcozzi/IBMi-iDive/blob/main/USER_GUIDE.md) for instructions.
+
 ## 1.1.2 — 30 December 2026
 
 ### iDive v2.0 Beta
