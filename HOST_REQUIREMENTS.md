@@ -2,7 +2,7 @@
 
 [User Guide](USER_GUIDE.md) · [Downloads](README.md#downloads)
 
-For desktop 1.1.3, start with the Remote Command and Database host servers.
+For desktop 1.1.4, start with the Remote Command and Database host servers.
 Ask your IBM i administrator which host name, TLS setting and services to
 use. Each additional feature below uses its own service. An SQL connection
 can work even when a display or printer cannot connect.
@@ -68,3 +68,8 @@ Save the connection and reconnect.
 For a support request, include the iDive version, operating system, IBM i release,
 affected feature and message ID. Remove credentials, identifying host details and
 customer data before sharing logs or screenshots.
+
+### Binding directories
+
+Expanding a binding directory in Object Explorer requires the
+`QSYS2.BINDING_DIRECTORY_INFO` table function and authority to read the directory.

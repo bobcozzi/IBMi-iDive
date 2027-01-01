@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.4 - 1 January 2027
+
+### Find and compare source members
+
+- In Source Explorer, `*LIBL` now searches every copy of a source file on the library list. Use **Find Source Member** to search across files and libraries without changing your Explorer filters.
+- Filter results, pin members, open them for edit or browse, or compare two host copies. Reopen the finder to pick up where you left off. Choose **Find** to refresh.
+- Compare displays each line’s change date beside the source when available. Only text affects the differences. The new calendar button beside Find opens the source change date search.
+
+### Editor and compilers
+
+- Map custom suffixes and member types in **Settings → Editor → Language Associations**. The Editor and IFS Viewer also recognize Perl, Python and PHP.
+- RPG III and RPG38 have fixed-format editing support. RPG38 builds use `CRTRPGPGM`.
+- Use **Change Library List → Compilers** to follow the Editor job’s library list or specify a separate one. Use **Compiler Settings** to customize commands, options and IFS include paths.
+- Expand binding directories where IBM i provides `QSYS2.BINDING_DIRECTORY_INFO`. Copy source links and check an object’s last-used date in Object Explorer.
+- The Editor keeps the system name in the status bar and restores your last Output Panel tab. Joblog and Command Entry come before Results.
+
+### Command Entry, results and 5250
+
+- Copy cells and selected rows from joblogs and other results. Command Entry and SQL Scripts block direct `PWRDWNSYS` and `ENDSYS` commands and check `SBMJOB` requests. IBM i authorities still govern access.
+- Copy 5250 screens as images, text, HTML or Markdown. The copy button remembers your choice. Set the watermark size in points or as a multiple of the screen font.
+
+Windows downloads now use the signed x64 MSI only. If you previously used the ZIP, launch **IBMi-iDive** from the Start menu after installation and replace shortcuts to the old copy.
+
+The desktop beta continues through February 14, 2027, Chicago time. See the [User Guide](https://github.com/bobcozzi/IBMi-iDive/blob/main/USER_GUIDE.md) for instructions.
+
 ## 1.1.3 - 31 December 2026
 
 ### Editor and Object Explorer

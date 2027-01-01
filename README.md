@@ -13,7 +13,7 @@ private repository.
 
 ## iDive v2.0 Beta
 
-Desktop version **1.1.3** previews iDive 2.0. Use **Check for Updates**
+Desktop version **1.1.4** previews iDive 2.0. Use **Check for Updates**
 on a supported installation or choose your platform below. The beta period
 runs January 1 through February 14, 2027, Chicago time. Installing a later
 1.1.x update keeps the same end date. Afterward, iDive remains usable,
@@ -23,28 +23,37 @@ To send feedback, use **Help → Report an Issue** or the
 [issue tracker](https://github.com/bobcozzi/IBMi-iDive/issues).
 Please remove credentials, system names and confidential data from examples.
 
+## New in 1.1.4
+
+Search for a source member across libraries, compare two copies with
+line change dates, and reopen the same results to browse or edit.
+Customize language associations and compiler commands, inspect binding
+directories and copy a 5250 screen as an image, text, HTML or Markdown.
+See the [release notes](CHANGELOG.md) for details.
+
 ## Downloads
 
-Download installers and executables from
+Download desktop packages from
 [GitHub Releases](https://github.com/bobcozzi/IBMi-iDive/releases).
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.1.3 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.3-macos)                  |
-| Windows, x64         | [1.1.3 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.3-windows)              |
-| Linux, x64           | [1.1.3 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.3-linux)                  |
+| macOS, Apple Silicon | [1.1.4 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.4-macos)                  |
+| Windows, x64         | [1.1.4 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.4-windows)              |
+| Linux, x64           | [1.1.4 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.4-linux)                  |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 ### Windows installation and updates
 
-Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.3-windows/IBMi-iDive-1.1.3-windows-x64.msi).
+Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.4-windows/IBMi-iDive-1.1.4-windows-x64.msi).
 Close iDive, run the MSI and launch **IBMi-iDive** from the Start menu.
 The installer works for your Windows account. Microsoft Edge WebView2
 Evergreen Runtime is required.
 
-If you used a ZIP before, switch to the Start menu shortcut after installing.
-The MSI leaves the old portable copy in place. The ZIP is still available for
-portable use and requires manual updates.
+Windows releases now use the MSI only. The installer leaves any old
+portable copy in place. After installing, launch **IBMi-iDive** from the
+Start menu, check **Help → About iDive**, and replace any pinned shortcuts
+that still point to the old executable.
 
 In the installed copy, use **Check for Updates** or enable checking at startup.
 Choose **Install Update and Restart** to download and verify a new release.
@@ -71,7 +80,7 @@ Under WSL, the Linux build still needs a Linux keyring. You can leave
 **Save password** off and enter your password manually. The Linux archive
 includes troubleshooting steps in `README.md`.
 
-The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) has a separate release schedule. The 1.1.3 beta downloads and guide cover desktop. No IPA is distributed through GitHub.
+The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) has a separate release schedule. The 1.1.4 beta downloads and guide cover desktop. No IPA is distributed through GitHub.
 
 <p align="center">
   <img src="media/iDive-splash.png" alt="iDive for IBM i" width="720">
@@ -91,9 +100,10 @@ The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id
 | [Import ACS profiles and 5250 sessions](USER_GUIDE.md#connections-and-acs-import) | Connections → Import… |
 | [Set host and Telnet ports](HOST_REQUIREMENTS.md#services-by-task) | Connections → Security and Ports |
 | [Create an SQL script and set up Auto Recall](USER_GUIDE.md#source-and-sql-scripts-editor) | Editor → Show SQL Scripts |
-| [Find, edit and compare members](USER_GUIDE.md#source-members-and-the-editor) | Editor → Source Explorer |
+| [Find, edit and compare members](USER_GUIDE.md#find-and-compare-source-members) | Source Explorer → Find Source Member |
+| [Map custom file types and edit RPG III](USER_GUIDE.md#language-associations-and-rpg-iii) | Settings → Editor → Language Associations |
 | [Save a member and keep its change dates](USER_GUIDE.md#saving-source-and-change-dates) | Editor → File → Save As… |
-| [Find changes by date](USER_GUIDE.md#finding-changes-and-inspecting-objects) | Editor → Find → SRCDAT |
+| [Find changes by date](USER_GUIDE.md#finding-changes-and-inspecting-objects) | Editor → Calendar beside Find |
 | [View or edit a data area](USER_GUIDE.md#finding-changes-and-inspecting-objects) | Object Explorer → Objects |
 | [Run one statement or a batch](USER_GUIDE.md#running-sql-scripts) | Editor → Run Selected, Run to End or Run All |
 | [Generate SQL and explore results](USER_GUIDE.md#sql-and-result-rows) | Object Explorer → Schemas |

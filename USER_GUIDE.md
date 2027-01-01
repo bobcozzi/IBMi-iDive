@@ -1,30 +1,34 @@
 # iDive for IBM i User Guide
 
-**Desktop 1.1.3** is part of the iDive v2.0 Beta for macOS, Windows and Linux.
+**Desktop 1.1.4** is part of the iDive v2.0 Beta for macOS, Windows and Linux.
 Use this guide from **Help → iDive User Guide** or [download the PDF](iDive-User-Guide.pdf).
 
-Start with a read-only query. For the examples, substitute names from your test system for `MYLIB`, `MYSRC` and `PICKLES`.
+Use a test system and replace MYLIB, MYSRC and PICKLES with your own names.
 
 1. [First connection and query](#first-connection-and-query)
 2. [Connections and ACS import](#connections-and-acs-import)
 3. [Source and SQL Scripts Editor](#source-and-sql-scripts-editor)
 4. [Source members and the Editor](#source-members-and-the-editor)
-5. [Saving source and change dates](#saving-source-and-change-dates)
-6. [Finding changes and inspecting objects](#finding-changes-and-inspecting-objects)
-7. [Running SQL scripts](#running-sql-scripts)
-8. [SQL and result rows](#sql-and-result-rows)
-9. [Jobs and library lists](#jobs-and-library-lists)
-10. [Command Entry](#command-entry)
-11. [Compiling and building](#compiling-and-building)
-12. [Starting a 5250 session](#starting-a-5250-session)
-13. [5250 keys and screen settings](#5250-keys-and-screen-settings)
-14. [5250 watermarks and screen captures](#5250-watermarks-and-screen-captures)
-15. [IFS files and archives](#ifs-files-and-archives)
-16. [Spooled files](#spooled-files)
-17. [Messages and active jobs](#messages-and-active-jobs)
-18. [Printer configuration](#printer-configuration)
-19. [Signature capture](#signature-capture)
-20. [Troubleshooting and updates](#troubleshooting-and-updates)
+5. [Find and compare source members](#find-and-compare-source-members)
+6. [Language associations and RPG III](#language-associations-and-rpg-iii)
+7. [Saving source and change dates](#saving-source-and-change-dates)
+8. [Finding changes and inspecting objects](#finding-changes-and-inspecting-objects)
+9. [Object Explorer and source links](#object-explorer-and-source-links)
+10. [Running SQL scripts](#running-sql-scripts)
+11. [SQL and result rows](#sql-and-result-rows)
+12. [Jobs and library lists](#jobs-and-library-lists)
+13. [Command Entry](#command-entry)
+14. [Compiling and building](#compiling-and-building)
+15. [Compiler settings and commands](#compiler-settings-and-commands)
+16. [Starting a 5250 session](#starting-a-5250-session)
+17. [5250 keys and screen settings](#5250-keys-and-screen-settings)
+18. [5250 watermarks and screen captures](#5250-watermarks-and-screen-captures)
+19. [IFS files and archives](#ifs-files-and-archives)
+20. [Spooled files](#spooled-files)
+21. [Messages and active jobs](#messages-and-active-jobs)
+22. [Printer configuration](#printer-configuration)
+23. [Signature capture](#signature-capture)
+24. [Troubleshooting and updates](#troubleshooting-and-updates)
 
 ## First connection and query
 
@@ -50,7 +54,7 @@ You should see one row in **Results**. The server value is the database name rep
 
 Use the tabs along the bottom to switch tasks. **View** shows or hides panels for this session. Use **Settings → Startup Panels** for future launches. **Admin** and **5250** start hidden. Look for **Systems Admin** and **5250 display** in the startup list.
 
-The buttons beside the connection tabs follow the active panel. In the Editor they control Source Explorer, the Output Panel and Object Explorer. In IFS Files the left button controls the folder list. In Spooled Files it controls the filters above the list.
+The buttons beside the connection tabs follow the active panel. Hiding and showing the Editor Output Panel restores the tab you were using. In the Editor they control Source Explorer, the Output Panel and Object Explorer. In IFS Files the left button controls the folder list. In Spooled Files it controls the filters above the list.
 
 ## Connections and ACS import
 
@@ -79,7 +83,7 @@ To share your working script, choose **Host IBM i IFS and Local PC** in **Auto R
 
 ## Source and SQL Scripts Editor
 
-In **Editor**, each connection has its own tabs for scripts, members and files. Check the active connection and source tab before running a statement or saving your changes.
+The Editor status bar shows the active system and IBM i release on the right. The Output Panel opens with **Joblog**, **Command Entry** (when enabled) and **Results** in that order. Reopening the panel restores the last active tab.
 
 ### What is the SQL Script tab?
 
@@ -108,6 +112,8 @@ Choose **Copy From Host into new file/tab** to compare the two. **Copy From Host
 
 ## Source members and the Editor
 
+**Settings → Editor → Editor Preferences → Highlight on Hover** shades the line under the pointer. Find and date search results use green highlighting.
+
 ### Load a member through Source Explorer
 
 1. Show **Source Explorer** from the Editor’s connection row. Choose **Source members**. Enter `QRPGLESRC` in **Source File** and `MYLIB` in **Library**. Click **Refresh source member list**.
@@ -115,15 +121,13 @@ Choose **Copy From Host into new file/tab** to compare the two. **Copy From Host
 3. Expand the file and double-click a member to edit it. For read-only access, right-click and choose **Browse**. If nothing matches, clear the filters and check the library.
 4. Open another member and drag its tab to a split target to compare them. Drag tabs within a group to reorder them.
 
+Use `*LIBL` to search every copy of `QRPGLESRC` in library-list order. Enter `PICKLES` in **Member** to show only files with matching members. Recall past **Filter** values from the field’s history.
+
+**Source File** accepts names or prefixes such as `Q*`. Use `*ALL` only with a named library or `*CURLIB`. Each entry is checked separately, so `MYLIB/*ALL, QRPGLESRC` works with `*LIBL`.
+
 ### Open an IFS or PC file
 
 Choose **IFS files** in Source Explorer and double-click a file. For a PC file, use **File → Open… → This computer**. The **Open** dialog also accepts an IFS path or a library, source file and member.
-
-### Check a field before you use it
-
-In **Object Explorer → Files**, filter by file type. **Data** includes physical and logical files. Use the file name and library for a quick jump, or use **+** to add a file explicitly. Open the file’s **Copy as** menu to generate RPG columns, SQL columns or a data structure. Use the key list for just the key fields.
-
-Use **References** to check the objects named in your source. Dynamic SQL can hide dependencies.
 
 ### Prompt, edit and save
 
@@ -134,6 +138,60 @@ Use **File → Save All** to save modified tabs on this connection. Check the Ed
 ### Copy a column of fixed-format RPG
 
 Hold **Option** on Mac or **Alt** on Windows or Linux and drag across the field names. Copy, then click the upper-left destination cell in another member in the same window and paste. Spaces in the block overwrite existing characters. Text to the right stays in place. One **Undo** reverses the entire paste. For text from another application, use **Paste as Columns**.
+
+## Find and compare source members
+
+Click **Find Source Member…** beside **Member** in Source Explorer. The finder starts with the same library. To search your entire library list, use `*LIBL` and set **Source File** to `*ALL`. The Explorer filters stay in place.
+
+From a source link in Object Explorer, **Find Source Member…** starts with `*ALLUSR`. Use `QRPGLESRC` for a quick search or `Q*` to widen it. Searching `*ALL` files in `*ALLUSR` can take a long time.
+
+### Search by name
+
+In this dialog, **Member** searches for an exact name. Use `PICKLES*` to include variants. Click **Find**. You can cancel while the search runs and use the results already returned. Check the status for skipped files or incomplete results.
+
+### Read the results
+
+**Member Created** and **Last Changed** describe the individual member. **Created By** shows the user profile that created the containing source file. **Created On** shows the system where that file was created. Neither identifies who added or changed the individual member. When you start from an object with a recorded source timestamp, **Timestamp Match** flags identical member change times to the second. A match is a useful clue, but does not establish that the source is identical.
+
+Type in **Live Filter** in the header to narrow results across all columns as they arrive. The count shows how many members match. Press **Esc** in the filter to clear it without repeating the search.
+
+### Work with the results
+
+Select rows and choose **Edit**, **Browse** (read-only), or **Add to Source Explorer** above the results. Double-click a member to edit it. Select exactly two members to **Compare** their host copies. Right-click for actions on selected members or all results, or to copy a member link. **All** includes every member matching the filter, even beyond the rows currently displayed. It becomes available when the search ends.
+
+Compare shows each member’s source change dates (SRCDAT) beside its line numbers when available. Only source text counts toward the differences. To compare another pair, reopen **Find Source Member…** with the same Explorer criteria. The last search, filter, sort order, scroll position and selected rows return for that connection. Choose **Find** to refresh the results from IBM i. Disconnecting clears the saved results.
+
+**Add to Source Explorer** places the members under **Pinned Members** with their library and file names. Pins for a saved connection are stored locally and survive a refresh. Right-click a pin to unpin it or clear the group.
+
+## Language associations and RPG III
+
+### Use your own suffix or source type
+
+If your shop uses `RPGLENC` for RPG IV include members, you can give them RPG IV editing features without renaming files or changing member attributes.
+
+1. Open **Settings → Editor** and scroll to **Language Associations**.
+2. Choose **+ Add New Language Association**. Enter `RPGLENC` in **Suffix or source type**.
+3. Choose **RPG IV (RPGLE)** under **Language** and click **Add**. Open a member of that type or a file such as `prices.rpglenc` to check the result.
+
+Only your custom entries appear here. They apply on this device regardless of case. Change a row’s language to revise it or choose **Remove** to restore automatic detection. Compiler selection still uses the actual source type.
+
+### Built-in examples
+
+The Editor and IFS Viewer recognize these names automatically. Perl, Python and PHP support covers syntax highlighting. You need a separate interpreter to run those scripts.
+
+| Language | File suffixes or member types |
+| --- | --- |
+| RPG III | `RPG`, `RPG38`, `SQLRPG` |
+| RPG IV | `RPGLE`, `RPGLEINC`, `SQLRPGLE` |
+| Perl | `.pl`, `.pm`, `.perl` |
+| Python | `.py`, `.pyw`, `.python` |
+| PHP | `.php`, `.phtml`, `.php3`, `.php4`, `.php5`, `.php7`, `.php8` |
+
+### Edit and compile RPG III
+
+Use **Tab** and **Shift+Tab** to move between fixed fields. The guides follow the specification in column 6. On a C specification, the operation occupies columns 28–32 and the result field occupies 43–48. Use **Ref Files** to inspect F specifications. A member-only `/COPY` uses `QRPGSRC`.
+
+For System/38 source, keep the member type `RPG38` or use the IFS suffix `.rpg38`. **Compile**, **Compile…**, **iBuild…** and **Auto Build** use the same `CRTRPGPGM` compiler as `RPG`. iDive marks the temporary member for an IFS compile as `RPG38` so the compiler sees the correct source type.
 
 ## Saving source and change dates
 
@@ -167,15 +225,11 @@ Unchanged lines keep their dates when saved to the same member, even if you inse
 
 ### Which lines changed last week?
 
-1. Open an IBM i source member. Choose **Find → SRCDAT** or right-click the source or the date column and choose **Find by Change Date (SRCDAT)…**.
+1. Open an IBM i source member. Click the calendar with a magnifying glass beside **Find and Replace**. You can also choose **Find → SRCDAT** or right-click the source or date column and choose **Find by Change Date (SRCDAT)…**.
 2. Choose **Between**. Enter `261221` and `261227` to find records changed from December 21 through 27, 2026, including both dates. You can also enter dates as `2026-12-21`. Two-digit years cover 1940 through 2039.
 3. Choose **Find**. Use the arrows to step through matches. **Matches Only** hides other lines and keeps the original line numbers. This view is read-only. **Show All** or closing the search restores the full member. Saving always includes every line.
 
 Use **On**, **Before**, **After**, **On or before** or **On or after** for a single date. Choose **Undated** for records without a date or **Unsaved changes** to review work in progress.
-
-### Which service programs does a program use?
-
-Open **Object Explorer → Objects**. Search for a program or service program and expand it. **Service programs** counts the visible bindings. An asterisk indicates omitted QSYS references. iDive hides the branch if no entries remain. Expand **Attributes** to check the creation system and IBM i version when available.
 
 ### Inspect or change a data area
 
@@ -188,6 +242,30 @@ Search for `*DTAARA` and choose **View Data Area…**. The dialog opens read-onl
 | Logical | Choose 0 for false or 1 for true. |
 
 **Save** updates the host and verifies the result. If someone else changed the data area, refresh and review the current value before trying again.
+
+## Object Explorer and source links
+
+### Check a field before you use it
+
+Opening a source member keeps your selected Object Explorer tab. In **Ref Files**, filter by file type and use Search below Filters to find a field. **Data** includes physical and logical files. Use the file name and library for a quick jump, or use **+** to add a file explicitly. Open the file’s **Copy as** menu to generate RPG columns, SQL columns or a data structure. Use the key list for just the key fields.
+
+Use **Ref Objects** to review files, programs, service programs, data areas and functions. The origin column distinguishes references found in source, the compiled object or both. Dynamic SQL can hide dependencies.
+
+### Which service programs does a program use?
+
+Open **Object Explorer → Objects**. Search for a program or service program and expand it. **Service programs** counts the visible bindings. An asterisk indicates omitted QSYS references. iDive hides the branch if no entries remain. Expand **Attributes** to check the creation system and IBM i version when available.
+
+Expand a binding directory (`*BNDDIR`) to see its modules and service programs in entry order. This requires the `QSYS2.BINDING_DIRECTORY_INFO` table function.
+
+### When was an object last used?
+
+In **Object Explorer → Objects**, expand the object and then **Attributes** to see **Last used**. A date matching the local calendar day is marked **(Today)**. `NULL` means IBM i supplied no usable date.
+
+### Copy a source member reference
+
+In **Object Explorer**, right-click a source member link in the outline or table. **Copy Link** copies the displayed name, such as `DEVLIB/QRPGLESRC(ORDERS)`. **Copy Member Name** copies just `ORDERS`. Both work even if the original library is gone.
+
+If the source has moved to another library, choose **Change Source Library**. After iDive finds the member, **Copy Link** uses the library shown on the updated link.
 
 ## Running SQL scripts
 
@@ -265,14 +343,15 @@ A single iDive connection can use several IBM i jobs. Each job has a current lib
 | --- | --- |
 | Editor → Change Library List | The active Editor job and the Source and Object Explorers. |
 | Command Entry → Change Library List | Only the job selected in the Job list. |
-| Editor → Compiler Settings | The environment used for compiler tasks. |
+| Editor → Change Library List → Compilers | Library list and SQL settings for compilation. |
+| Editor → Compiler Settings | Compiler commands, options and IFS include paths. |
 | 5250 command line | The interactive job for that display session. |
 
 ### Make a temporary change
 
-1. Choose **Change Library List**. The dialog reads the current job values. To work from another list, choose a source under **Retrieve LIBL Now from** and check the values before applying them.
+1. Choose **Change Library List**. The dialog reads the current job values. To work from another list, choose a source under **Retrieve LIBL from…** and check the values before applying them.
 2. Enter the **Current Library** and **User Library List**. Separate libraries with spaces, commas or Shift+Enter. Use `*CRTDFT` for no current library. SQL jobs also offer SQL Path and Default Schema.
-3. Leave **Remember settings for this connection** off for a temporary change. Turn it on to save supported defaults for that job group. Choose **OK**.
+3. Leave **Remember settings for this connection** off for a temporary change. Turn it on to save supported defaults for that job group. Choose **Apply**.
 
 **Job Desc** reads a job description. **QSYSVAL** reads QUSRLIBL. Both leave the current library unchanged. **Explorers** asks which list to use if the two jobs differ.
 
@@ -291,6 +370,8 @@ Open **Editor → Output Panel → Command Entry**. If the tab is missing, right
 3. Type `CHGLIBL` with no parameters and press **F4** to inspect the selected job’s list. Cancel to leave it alone. Accepting the prompt puts the command back in the input area for review.
 
 The status line shows a completion message or the first error. Click a message ID for details. Click an earlier command to retrieve it without running it. Right-click the command to copy its text, copy the job ID or open that job’s log.
+
+**Restricted commands.** Command Entry and SQL Scripts block `PWRDWNSYS` and `ENDSYS` in CL, including either name in the `CMD` or `RQSDTA` parameter of `SBMJOB`. This check leaves 5250 sessions and ordinary SQL statements unchanged.
 
 ### Find a command
 
@@ -319,17 +400,29 @@ Save your source first. Check the target object and library before running any c
 | Auto Build… | Review the suggested steps for one member. |
 | Auto Build All… | Review the open members together. Select the ones to build and check the order. |
 
-### Prepare the compiler job
-
-Open the **Compiler Settings** gear. On **Library List**, choose **Compiler Job** to use that job’s live list, **Editor Job** to use the Editor’s list or **Custom** to supply a separate list. Use **Additional Compile-time Libraries** for dependencies that only need to be present during compilation. Existing entries keep their positions.
-
-**SQL Processor** controls SQL defaults. Use **Compiler Options** for the target library and replacement rules. **IFS Include Paths** shows examples for each language.
-
 ### Review the build and locate errors
 
 In an Auto Build plan, check each proposed command and use **F4** to change its arguments. Pay particular attention to module and bind steps. In a build dialog, `*CURRENT` leaves the job list alone. `*BUILD` applies Compiler Settings and allows a one-time override.
 
 Open **Diagnostics** after the run. Click a message with a source location to jump to it. Use the compiler joblog for the rest of that build’s messages and **Last Spooled File** for its listing. A manually entered compiler command can also collect diagnostics when supported.
+
+## Compiler settings and commands
+
+### Prepare the compiler job
+
+Open **Change Library List → Compilers** in the Editor. With **Use Editor Library List** on, iDive reads the main Editor job’s current library and user list at compile time. Turn it off to enter or retrieve a separate list. **Additional Compile-time Libraries** can go before or after either list. Existing entries keep their positions.
+
+Under **SQL Processor Settings**, leave **Use Editor SQL Settings** on to follow the Editor defaults, or turn it off to supply a compiler SQL path and default schema. **OK** remembers the compiler choices for the connection. It leaves the running job alone. **Apply** on **Editor and Explorers** updates those jobs immediately. If you have edited both tabs, the second tab stays open for review.
+
+### Customize compiler commands
+
+Open the **Compiler Settings** gear and select **Compiler Commands**. Choose a source type and a command, such as CRTBNDRPG or CRTRPGMOD for RPGLE. Select **This connection** for a local override or **Application defaults** to change the default across connections. **Restore Default** removes the override at the selected level when you choose **OK**.
+
+Use **Prompt (F4)** to edit parameters. Expand **Substitution Variables** for the available names or **Resolved Command Preview** to check the command before saving. Keep the source and target variables so the template works for other members. The CRTPGM template is shared across Auto Build rebinds. The preview uses example bindings. Review actual modules and service programs in Auto Build. Your own iBuild scripts retain their commands.
+
+Under **Options → All Compilers**, choose whether to log compiler commands, when to replace existing objects and which library receives the output. **Target Release** defaults to `*CURRENT`. Choose `*PRV` for the previous IBM i release. iDive adds `TGTRLS` to supported compile and bind commands.
+
+Under **SQL RPG Options**, choose the preprocessor level (`RPGPPOPT`) for SQLRPGLE. An explicit `TGTRLS` or `RPGPPOPT` in a command takes precedence over the corresponding setting. **IFS Include Paths** shows examples for each language.
 
 ## Starting a 5250 session
 
@@ -387,20 +480,22 @@ For system-specific colors or a watermark, use **Connections → 5250 Shared Att
 
 Use **Settings → Telnet 5250** for your usual watermark. For a different layout on one system, open **Connections → 5250 Shared Attributes** and choose **Customize**.
 
-Choose any combination of system name, user profile, connection name, host address, date and time. Select a corner and a slope. Leave the font size blank to scale automatically or enter 8 to 96 points. Long labels shrink to fit.
+Choose the system name, user profile, connection name, host address, date or time. Select a corner and slope. **Scale** follows the screen font (0.5× to 10×, default 2.6×). The size shown comes from the last screen or the preview. **Points** sets a size from 8 to 96 pt. Both modes shrink long labels to fit.
 
 The clock shows local time. **User Profile** identifies the iDive connection even if you signed on to the display with a different profile. After a Telnet hop, check the remote system on the host screen.
 
 ### Copy or save the full screen
 
-Click the **5250** monitor icon beside Keyboard mapping to copy the display as a PNG. To save a file, click the arrow beside the icon, choose **Capture screen as…**, select a format and pick a location.
+Click the **5250** monitor icon to copy the screen. It starts in **Image** mode. Use its arrow and choose **Copy to Clipboard** → **Image**, **Text**, **HTML** or **MD (Markdown)**. Your choice copies the screen immediately. The checkmark shows which format the button will use next time on this device.
+
+To save a file, use the arrow and choose **Capture screen as…**. Saving leaves your clipboard choice unchanged.
 
 | Format | When to use it |
 | --- | --- |
-| PNG | Keep text sharp in a screenshot. |
-| JPG | Save a compressed image. |
+| Image (PNG) | Keep the exact screen appearance when pasting into a slide. |
+| JPG | Save a compressed image to a file. |
 | Text | Preserve fixed columns, blank rows and trailing spaces in UTF-8. The suggested file name includes the system and time. |
-| HTML | Keep selectable text, colors, underlining and reverse video in a standalone page. |
+| HTML | Paste formatted text into apps that accept HTML or paste the source into a plain-text editor. Saved pages keep the background color inside the capture. |
 | Markdown | Include a caption and a fixed-width text block in a report or issue. |
 
 Images and HTML include a stamp such as `Captured: 2026-12-31 15:05:09  MYSYS` in the selected corner, even when the live watermark is off.
@@ -459,6 +554,12 @@ For a report with images or overlays, try the available page or image view. A `*
 For a group operation, check the selected rows first. Changing a file’s queue or status can remove it from the filtered list. Clear the filter or check the destination queue before repeating the action.
 
 ## Messages and active jobs
+
+### Copy messages from a joblog
+
+Click the first message and Shift-click the last to select a range. Use Command-click on Mac or Ctrl-click on Windows or Linux to select individual messages. Right-click a selected message and choose **Copy row** or **Copy 18 rows**, for example.
+
+**Copy cell** copies one value. The Joblog clipboard button copies selected rows in display order. With no selection it copies all visible loaded rows.
 
 ### Investigate a message wait
 
@@ -544,7 +645,7 @@ For service names, port numbers and connection checks, see [IBM i host requireme
 
 ### Update a desktop installation
 
-Use **Help → Check for Updates**. Save open work before restarting. For manual updates, use the [desktop releases](https://github.com/bobcozzi/IBMi-iDive/releases). On Windows, launch the installed copy from the Start menu if you also have a portable copy.
+Use **Help → Check for Updates**. Save open work before restarting. For manual updates, use the [desktop releases](https://github.com/bobcozzi/IBMi-iDive/releases). On Windows, install the signed MSI and launch iDive from the Start menu. Check **Help → About iDive**. Replace shortcuts that still open an older portable copy.
 
 The 1.1.x beta period runs January 1 through February 14, 2027, Chicago time. Updating within the beta keeps the same end date. Afterward, iDive remains usable, displays **Expired License** and checks for an update at each desktop launch.
 
