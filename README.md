@@ -13,7 +13,7 @@ private repository.
 
 ## iDive v2.0 Beta
 
-Desktop version **1.1.4** previews iDive 2.0. Use **Check for Updates**
+Desktop version **1.1.5** previews iDive 2.0. Use **Check for Updates**
 on a supported installation or choose your platform below. The beta period
 runs January 1 through February 14, 2027, Chicago time. Installing a later
 1.1.x update keeps the same end date. Afterward, iDive remains usable,
@@ -23,13 +23,18 @@ To send feedback, use **Help → Report an Issue** or the
 [issue tracker](https://github.com/bobcozzi/IBMi-iDive/issues).
 Please remove credentials, system names and confidential data from examples.
 
-## New in 1.1.4
+## New in 1.1.5
 
-Search for a source member across libraries, compare two copies with
-line change dates, and reopen the same results to browse or edit.
-Customize language associations and compiler commands, inspect binding
-directories and copy a 5250 screen as an image, text, HTML or Markdown.
-See the [release notes](CHANGELOG.md) for details.
+Choose a [startup layout](USER_GUIDE.md#first-connection-and-query) for a
+5250 workstation, SQL user, developer or administrator. Open several
+[connections at startup](USER_GUIDE.md#connections-and-acs-import) and choose
+which one has focus. Right-click 5250 tabs to detach or close sessions.
+Refresh or detach SQL results directly, search Joblog and filter Session Log.
+
+[AI Agent Support](USER_GUIDE.md#ai-agent-support) is optional and **off by
+default**. iDive skips agent detection until you opt in. Bring your own
+agent or local model to discuss a source member or draft SQL. Review the
+[privacy policy](PRIVACY.md) before sharing source with a provider.
 
 ## Downloads
 
@@ -38,14 +43,14 @@ Download desktop packages from
 
 | Platform             | Release                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| macOS, Apple Silicon | [1.1.4 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.4-macos)                  |
-| Windows, x64         | [1.1.4 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.4-windows)              |
-| Linux, x64           | [1.1.4 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.4-linux)                  |
+| macOS, Apple Silicon | [1.1.5 macOS](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.5-macos)                  |
+| Windows, x64         | [1.1.5 Windows](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.5-windows)              |
+| Linux, x64           | [1.1.5 Linux](https://github.com/bobcozzi/IBMi-iDive/releases/tag/v1.1.5-linux)                  |
 | iPad                 | [iDive for Mobile on the App Store](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) |
 
 ### Windows installation and updates
 
-Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.4-windows/IBMi-iDive-1.1.4-windows-x64.msi).
+Download the [signed Windows x64 installer](https://github.com/bobcozzi/IBMi-iDive/releases/download/v1.1.5-windows/IBMi-iDive-1.1.5-windows-x64.msi).
 Close iDive, run the MSI and launch **IBMi-iDive** from the Start menu.
 The installer works for your Windows account. Microsoft Edge WebView2
 Evergreen Runtime is required.
@@ -80,7 +85,7 @@ Under WSL, the Linux build still needs a Linux keyring. You can leave
 **Save password** off and enter your password manually. The Linux archive
 includes troubleshooting steps in `README.md`.
 
-The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) has a separate release schedule. The 1.1.4 beta downloads and guide cover desktop. No IPA is distributed through GitHub.
+The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id6837802973) has a separate release schedule. The 1.1.5 beta downloads and guide cover desktop. No IPA is distributed through GitHub.
 
 <p align="center">
   <img src="media/iDive-splash.png" alt="iDive for IBM i" width="720">
@@ -90,7 +95,7 @@ The [iPad App Store edition](https://apps.apple.com/app/ibmi-idive-for-mobile/id
 
 1. Connect with your IBM i host name, user profile and the TLS setting your administrator recommends.
 2. In **Editor**, run `SELECT CURRENT SERVER FROM SYSIBM.SYSDUMMY1;` to verify the connection. Look for one row in **Results**.
-3. Right-click the **Output Panel** button and choose **Show Command Entry** if its tab is missing. Type `DSPLIBL` and press F4 to try the CL prompter.
+3. Choose **View → Command Entry** to open the input area. If unavailable, turn on **Settings → Command Entry → Enable Command Entry**. Type `DSPLIBL` and press F4 to try the CL prompter.
 4. For an interactive display, choose **View → 5250**. Both 5250 and Admin start hidden. Enable them in **Settings → Startup Panels** to keep them visible.
 
 ## What would you like to do?

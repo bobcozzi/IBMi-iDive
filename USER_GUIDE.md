@@ -1,6 +1,6 @@
 # iDive for IBM i User Guide
 
-**Desktop 1.1.4** is part of the iDive v2.0 Beta for macOS, Windows and Linux.
+**Desktop 1.1.5** is part of the iDive v2.0 Beta for macOS, Windows and Linux.
 Use this guide from **Help → iDive User Guide** or [download the PDF](iDive-User-Guide.pdf).
 
 Use a test system and replace MYLIB, MYSRC and PICKLES with your own names.
@@ -29,6 +29,7 @@ Use a test system and replace MYLIB, MYSRC and PICKLES with your own names.
 22. [Printer configuration](#printer-configuration)
 23. [Signature capture](#signature-capture)
 24. [Troubleshooting and updates](#troubleshooting-and-updates)
+25. [AI Agent Support](#ai-agent-support)
 
 ## First connection and query
 
@@ -37,6 +38,10 @@ Use a test system and replace MYLIB, MYSRC and PICKLES with your own names.
 1. Choose the [desktop download](README.md#downloads) for your computer. Install the macOS app from the DMG, use the Windows MSI, or follow the instructions in the Linux archive. The iPad edition has a separate release schedule.
 2. In Quick Connect, enter the host name, user profile and password. Choose the **Secure TLS** setting your administrator recommends. For a first test, leave Default Schema blank unless your site uses a particular schema.
 3. Choose **Connect**. Check the active connection tab before you start typing. Each connection has its own jobs, open files and results.
+
+If **Change Password...** fails, iDive displays the full error. **Try Again** returns you to the form with the current password filled in. Check it and enter the new password twice. **Cancel** stops the change. iDive sends another request only when you submit the form.
+
+Errors in the status bar also appear in the lower-right corner for 10 seconds. Hover over a message to keep it visible or choose **×** to dismiss it.
 
 ### Run a read-only test
 
@@ -52,11 +57,48 @@ You should see one row in **Results**. The server value is the database name rep
 
 ### Find the panels you need
 
-Use the tabs along the bottom to switch tasks. **View** shows or hides panels for this session. Use **Settings → Startup Panels** for future launches. **Admin** and **5250** start hidden. Look for **Systems Admin** and **5250 display** in the startup list.
+Use **Settings → Startup Panels** to arrange the tabs along the bottom. Choose the **Start Up Panel** at the top to set which panel opens after you connect. A connection can specify its own startup panel. If that panel is hidden, iDive opens Editor if visible, otherwise the first visible tab.
+
+Before sign-on, you can open **Session Log** and **Connections**, plus **Settings** when enabled. Editor appears after you connect or open a local file.
+
+Under **User Class**, choose a starting layout or keep **Custom**. Existing installations start on Custom with their saved choices intact. **Power User** enables every panel, Editor feature and User Extra. Selecting Custom keeps the current choices. Changing an individual setting or moving a tab also switches the selection to Custom.
+
+After sign-on, the two Developer layouts and Power User include **Connections** and **Settings**. The other user classes hide both. **Systems Admin** starts on Admin with Editor hidden.
+
+### Customize the visible panels
+
+In **Custom Configuration**, drag a panel name or use its up and down arrows to change the order. Use the switches to show or hide tabs. Changes take effect immediately and are saved for future launches. Hidden tabs keep their positions. Hiding **Session Log** leaves logging enabled.
+
+**Enable Command Entry** is shared by all workspaces that have a command input. It has no separate bottom tab. The Developer, Systems Admin and Power User classes enable it. SQL User, Data Analyst and the two 5250 classes disable it.
+
+For a terminal workstation, choose **5250 End-User** for just the terminal, or **5250 End-User with Print/Peripherals** to include the Peripherals tab. Use **User Extras** to add personal spooled files, the IFS home folder, personal messages, QSYSOPR messages or SQL Scripts. Choose **Done** to leave Settings if the layout hides that tab. On desktop, check a panel in **View** to show it and bring it forward. Uncheck it to hide it. These changes last for the current window. **Window** manages separate windows. On iPad, tap the gear on the bottom bar if Settings is hidden.
+
+In Custom, **My Messages** and **QSYSOPR Messages** show the saved queues for the active connection or the profile selected in Quick Connect. Choosing a user class sets both switches globally. Changing one switch overrides just that choice for all connections. Choose **Use connection queues** to restore both choices from each profile.
+
+### Choose Editor features
+
+The **Editor** panel has two independent switches. Turn on **Editor** in **Custom Configuration** for source members, Source Explorer and the full Object Explorer. Turn on **SQL Scripts** in **User Extras** to work with SQL scripts. With only SQL Scripts enabled, the **Schemas** button opens tables, views and columns on demand.
+
+The tab reads **Editor** whenever source editing is enabled and **SQL Scripts** in SQL-only mode. It stays hidden when both switches are off. The Editor row controls the shared tab’s position even in SQL-only mode.
+
+Use the toolbar to open and close the explorers. iDive remembers each connection’s choices. To start with a specific panel state every time, choose it in **Connections → Startup Items**.
+
+Editor and SQL Scripts changes take effect immediately without closing open documents. Personal folder and queue choices take effect the next time you connect. User Extras take priority over saved startup folders and queues while keeping the original connection settings. User Class controls the interface. IBM i authorities still govern access to the system.
 
 The buttons beside the connection tabs follow the active panel. Hiding and showing the Editor Output Panel restores the tab you were using. In the Editor they control Source Explorer, the Output Panel and Object Explorer. In IFS Files the left button controls the folder list. In Spooled Files it controls the filters above the list.
 
 ## Connections and ACS import
+
+### Connect when iDive opens
+
+In **Connections**, select a saved connection and turn on **Auto-connect at Startup** at the bottom of the **Connection** group. This switch starts off. For unattended sign-on, enable **Save password** and save the password in the operating system’s credential vault. If the password is unavailable, Quick Connect waits for you to sign on.
+
+Enable this for as many locations as you need. Each opens in its own connection tab, in saved list order. Use **Connections → Startup Items → Startup Panel** to choose what opens on each system. Make sure the panel is visible in **Settings → Startup Panels**.
+
+Turn on **Primary Connection** just below the **Connection** group to bring that tab and its startup panel to the front. If another connection is primary, choose **OK** to switch or **Cancel** to keep it. Only connections with **Auto-connect at Startup** open automatically. If the primary connection isn't among them, the first startup tab stays active.
+
+- **5250 workstation** — Choose **5250** as the startup panel. Under **5250 Sessions**, enable **AutoConnect** for each display you want to start, including displays on background connections. Leave **Bypass Signon** off to show the IBM i sign-on screen. Turn it on to request automatic sign-on where the host permits it.
+- **Administrator** — Choose **Systems Admin** as the startup panel. In **Startup Items**, choose **Active View** below **Admin Views**. For example, choose **Active Jobs** on one system and **Job Scheduler** on another. The first time you open Admin on a connection, it loads that view with its configured filters. Later visits return to the view you last selected on that connection. **First listed view** follows the order of your list.
 
 ### Bring over an ACS display
 
@@ -69,7 +111,7 @@ iDive imports workstation ID patterns, compatible code pages, display colors, te
 
 ### Set ports for this connection
 
-Open **Connections → Security and Ports**. **Secure (TLS)** applies to host services. **Telnet TLS** applies to 5250 displays and printers. Leave it at `*CONNECTION` to follow Secure (TLS), or choose `*ON` or `*OFF` independently. With `*OFF`, Telnet traffic is unencrypted.
+Open **Connections → Security and Ports**. **Secure TLS** applies to host services. **Telnet TLS** applies to 5250 displays and printers. Leave it at `*TLS` to follow Secure TLS, or choose `*ON` or `*OFF` independently. With `*OFF`, Telnet traffic is unencrypted.
 
 **Telnet Port** uses 992 with TLS or 23 without it when set to `*AUTO`. For a secure display on port 10992, choose `*ON` and enter `10992`. A port number alone does not enable TLS.
 
@@ -294,6 +336,22 @@ SELECT CURRENT DATE AS RUN_DATE
 
 To run the current statement from the keyboard, enable **Ctrl+Enter** or **Ctrl+R** in Settings. Both shortcuts are off by default. On Mac use **Cmd** in place of **Ctrl**.
 
+### Refresh and detach SQL results
+
+Use **Refresh results** (the small play button beside Pin) to rerun the SQL
+that produced the displayed result, including its original parameter values.
+Moving the cursor or editing the script does not change what Refresh runs.
+The filter stays in place. To run edited SQL, use **Run Selected** instead.
+
+On desktop, **Detach results** opens a copy of the fetched rows in its own
+window. The original **Results** tab stays available. You can refresh the
+detached copy independently. Closing its window returns it as a pinned tab.
+**Pin** keeps a copy in a tab from the start.
+
+**Pivot View** displays each column as a row. It works on an unpinned
+result with one through nine rows after all rows have loaded. Filtering a
+larger result down to nine visible rows does not change this limit.
+
 ### Mix CL and SQL
 
 Prefix a CL command with `CL:` and end it with a semicolon. For example, type `CL: DSPLIBL;` on its own line. Press **F4** on the command to prompt it. Accepting the prompt puts the command back in the script. You choose when to run it.
@@ -363,7 +421,11 @@ For CL in the Editor, look under **Connections → CL Support → CL Processing*
 
 ### Run a command without editing your script
 
-Open **Editor → Output Panel → Command Entry**. If the tab is missing, right-click the Output Panel button beside the connection tabs and choose **Show Command Entry**. Choose the **Job** before running a command. New connections start with CmdEntry.
+**Settings → Command Entry → Enable Command Entry** and **Startup Panels → Custom Configuration → Enable Command Entry** control the same switch. Turning it off immediately disables Command Entry for every connection, including the View menu and Copy to Command Entry. Joblog remains available. This switch does not restrict commands in the Editor or a 5250 session.
+
+**Connections → Startup Items → Command Entry** controls whether the Editor opens with a Command Entry tab. The default, `*SETTINGS`, remembers your last choice for this connection and uses the User Class default on first use. Choose **On** or **Off** for a fixed startup choice, or `*LAST` to recall the last choice without the class default. Turning off Enable Command Entry overrides this preference without erasing it.
+
+Choose **View → Command Entry** in the Editor, IFS, Spooled Files, Messages or Admin to open the command input. Choose it again to close it. You can also right-click the Output Panel button beside the connection tabs and choose **Command Entry** or **Show Command Entry**. Choose the **Job** before running a command. New connections start with CmdEntry.
 
 1. Turn on **Auto Last** if you want to see newly created printed output. The green dot means it is on.
 2. Type `DSPLIBL` and press **Enter**. In a server job, a display command may produce a spooled file. Auto Last opens the newest file from a successful CL command. SQL skips this check. **Last SPLF** opens the last listing on demand.
@@ -428,15 +490,19 @@ Under **SQL RPG Options**, choose the preprocessor level (`RPGPPOPT`) for SQLRPG
 
 ### Open your first display
 
-1. Connect to IBM i, choose **View → 5250** and select the **5250** tab. For future launches, enable **Settings → Startup Panels → 5250 display**.
-2. Use the **Configuration** gear on a disconnected tab. Choose **+** to add another session. Give it a name such as Order Entry and select a display. For a first test, leave Workstation ID and Printer blank.
-3. Choose **Save and Connect** to start immediately. **Save** alone stores the settings. Sign on at the IBM i display if prompted.
+1. Connect to IBM i, choose **View → 5250** if the tab is hidden, or click the **5250** tab. For future launches, enable **Settings → Startup Panels → 5250 display**.
+2. Use the **Configuration** gear on a disconnected tab. To add a session, choose **+ → New Session…**. Give it a name such as Order Entry and select a display. For a first test, leave Workstation ID and Printer blank.
+3. Choose **Save and Connect** to start immediately or **Save** to store the settings for later. **Connect Once** opens a temporary session without saving it. **Cancel** leaves your tabs unchanged. Sign on at the IBM i display if prompted.
+
+**Display** and **Screen Size** work together. Choose **3477-FC (27x132)**, the default, for standard and wide screens. IBM i applications choose which size to use. Choose **3179-2 (24x80)** for standard screens only. Both support color. Changing either setting updates the other. For the two Japanese **5555-C01** options, you can change screen size while keeping your selected code page. Reconnect to apply a change.
+
+Use the printer icon **Open Peripherals** on the 5250 toolbar to switch to that connection’s Peripherals panel. If the tab is hidden, the shortcut shows it for this window without changing your startup settings.
 
 ### Decide when to connect
 
 | Switch | What it does |
 | --- | --- |
-| AutoConnect | Starts this session on the first visit to 5250 after connecting to iDive. |
+| AutoConnect | Starts this session on the first visit to 5250, including automatic startup when 5250 is the connection’s startup panel. |
 | Auto-Reconnect | Retries network failures after a display has connected. A normal host close ends the session. |
 | Bypass Signon | Requests sign-on with the iDive profile when IBM i permits it. A host can still require manual sign-on. |
 
@@ -444,9 +510,13 @@ All three start off for new sessions. Retry delays are 2, 5, 10, 20 and then 30 
 
 ### Use more than one display
 
+Connected tabs show the workstation and system, for example `COZDEV@COZSYS1`. Hover over a tab to see its saved name and connection status. Disconnected tabs show their saved names. The toolbar also shows the active system. Hover over the status line to see the screen size (24×80 or 27×132), Telnet port and TLS setting.
+
 **Run the Same** opens a second session with similar settings. For predictable device names, `DEV*` requests DEVA, DEVB and so on. `DEV*==` adds two variable positions for name collisions. A resolved ID is limited to ten characters. To associate a printer, connect it in **Peripherals → Printers** first, then select it in the display configuration before you connect.
 
-Drag tabs to rearrange them. Use the outward arrow to detach a display. Close the detached window to return it to the tab. To finish, use `SIGNOFF` in the interactive job. **End Connection** closes one display. The main **Disconnect** button closes every display on that connection, including detached ones.
+Drag tabs to rearrange them. Right-click a session tab to choose **Run the Same**, **Detach** or **Close Session**. These actions apply to the tab you clicked. Close a detached window to return the session to its original panel.
+
+To finish, use `SIGNOFF` in the interactive job. **End Connection** disconnects one display and leaves its tab open. **Close Session** or **×** closes the tab as well. Saved configurations remain available under **+**, even when the panel reads **No session active**. The main **Disconnect** button closes every display on that connection, including detached ones.
 
 ## 5250 keys and screen settings
 
@@ -516,6 +586,8 @@ Choose **IFS Files → Go**, enter a folder such as `/home` and open it. Type in
 | `type=dir` | Folders only. |
 | `md=today cc=1208` | Entries modified today with CCSID 1208. Today uses your local date. |
 
+To download several files at once, select the rows and drag from anywhere on a selected file row to Finder or Windows Explorer.
+
 For an exact path, select rows and use **Copy Path**. **Copy Entry Name** omits the parent directories. **Copy for Paste** prepares a file operation. When dragging between IFS folders, hold **Option** on Mac or **Ctrl** on Windows or Linux to copy instead of moving.
 
 By default, **Root I/O Access** is off. You can browse `/` and work inside named folders where authorized. Choose a subfolder before uploading.
@@ -537,6 +609,8 @@ Choose **Open ZIP Directory** for a large archive. **Up One Folder** moves up wi
 3. Right-click and choose **Properties…** to inspect the file. Check the output queue, status and data stream before deciding whether to view, move or release it.
 
 ### Read a listing
+
+A **FIN** or **FINISHED** row can remain after the contents are gone. View skips these rows and opens the remaining files in your selection.
 
 Open the viewer and choose **Background**. Auto follows the application theme. Greenbar, solid colors and **Select…** give you other paper choices. In page layout, the area outside the paper keeps the application theme.
 
@@ -560,6 +634,12 @@ For a group operation, check the selected rows first. Changing a file’s queue 
 Click the first message and Shift-click the last to select a range. Use Command-click on Mac or Ctrl-click on Windows or Linux to select individual messages. Right-click a selected message and choose **Copy row** or **Copy 18 rows**, for example.
 
 **Copy cell** copies one value. The Joblog clipboard button copies selected rows in display order. With no selection it copies all visible loaded rows.
+
+### Search Joblog or filter Session Log
+
+In **Joblog**, type a phrase or message ID in **Search joblog**. Press **Enter** for the next match or **Shift+Enter** for the previous one. Matching text is highlighted while the surrounding messages remain visible.
+
+For a connection problem, open **Session Log** and enter a host name or message in **Filter session log**. To see events from 9 a.m. onward, choose `>=`, select the local date and enter `09:00:00`. Choose `<=` for earlier entries or `=` for an exact second. Leave the time blank to compare whole days. **Clear log filters** restores the list. **Copy All** includes filtered-out entries.
 
 ### Investigate a message wait
 
@@ -652,3 +732,157 @@ The 1.1.x beta period runs January 1 through February 14, 2027, Chicago time. Up
 ### Report an issue
 
 Use **Help → Report an Issue**. Include the app version, operating system, IBM i release, steps to reproduce, expected result and actual message ID. Remove credentials, host identifiers and customer information from text and images before posting.
+
+## AI Agent Support
+
+**AI Agent Support is off by default.** While it is off, iDive skips
+agent detection, local model checks and setup prompts. To check for
+installed agents, turn on **Enable AI Agent** in **Settings → AI Agent
+Support** and choose **Apply**. You can then use **Check for installed
+AI Agents** to review the list or check again after installing an agent.
+
+Your agent may send questions, source and responses to its provider. Check
+your organization's rules before sharing client code. iDive controls its
+own interfaces. Review each agent's file, command and network permissions
+separately, especially when choosing a trusted project folder.
+
+1. Open **Settings → AI Agent Support** and turn on **Enable AI Agent**.
+   Install and sign in to your chosen agent separately. Options include OpenAI Codex, IBM Bob Shell, Claude Code, GitHub Copilot, Google Antigravity and OpenCode. Leave paths blank for detection or enter absolute paths. You can also [add a local model](#add-a-local-model).
+2. For Codex and Bob, leave **Trusted project** blank for an empty
+   temporary folder. To use project instructions and skills, choose a
+   trusted local folder. Both agents can access files there under their
+   own permissions.
+3. Choose **Apply**, then **Open AI Agent**. The speech bubble on the
+   connection row also opens the panel. Drag its left edge to resize it.
+   Use the diagonal arrow to detach or dock the same conversation.
+4. Choose an agent. To share source, select an open IBM i member. Verify
+   the system, library, file and member. **Share** starts a new conversation
+   with a snapshot including unsaved edits and the editor's saved baseline.
+   Each version can be up to 8 MiB. Switching tabs leaves the snapshot in
+   place. Use **Reshare** to include later edits.
+5. Try asking “What changed since I last saved this member? Show the lines
+   that affect order entry.” Press Enter to send or Shift+Enter for a new
+   line. Review each Bob read request before choosing **Allow once**.
+
+### Retrieve a prompt or stop a reply
+
+Use **Up** at the start of the input or **Down** at the end to move through earlier requests. Edit the retrieved text before sending.
+
+While the agent is replying, click **Stop** or press **Esc** in AI Chat.
+iDive puts the original text back in the input box and ignores any late
+reply, including pending SQL edits. Keep typing while iDive waits for
+the agent to stop. Send the corrected request when **Send** is available.
+iDive tells the agent to disregard the interrupted request. Stop keeps
+the conversation and member share open. It cannot recall information
+already sent. If the agent does not acknowledge cancellation, iDive may
+have to close the agent process and you may need to repeat earlier context.
+
+For multiline source, turn on **Settings → AI Agent Support → Enter adds a
+new line in AI Chat** and choose **Apply**. Use **Cmd+Enter** on Mac or
+**Ctrl+Enter** on Windows and Linux to send. **Shift+Enter** always adds
+a line.
+
+### Choose a mode and limit access
+
+The gear in the docked or detached AI Agent panel opens **Settings → AI
+Agent Support**. Press it again to return to your previous panel. Changing agents
+or permissions ends the conversation and revokes sharing. The panel stays open
+unless you turn off AI Agent Support.
+
+New chats start in **Ask**. Use **Available modes** in Settings to limit the
+choices in the panel. Changing mode during a chat keeps the conversation.
+
+| Mode | How iDive handles requests |
+| --- | --- |
+| Ask | Answers questions and generates examples. An explicit request to insert or replace SQL can edit the script by default. |
+| Edit | Prepares code changes for review. Choose this mode to request SQL edits if you turned them off in Ask. |
+| Agent | Works through a task in steps. For example, compare archived versions of a shared member, locate the first change that could explain a bug and suggest a fix. |
+
+Under **Authorized Interfaces**, turn off **Share open source members**
+to keep the member list, source and history private. Turning off **Editor
+and SQL Scripts** also prevents iDive from inserting or replacing SQL.
+External MCP sharing is read-only.
+
+Under **SQL Permissions**, turn off **Allow explicit SQL edits in Ask**
+to require a manual **Insert** in Ask. Turn off **Insert or replace SQL
+in the Editor** to disable both automatic and manual insertion in every
+mode. Turning off **Generate SQL** removes the SQL actions and instructs
+the agent to avoid SQL. Free-form answers can still contain code.
+
+No mode can run SQL or CL through iDive, monitor MSGW, or reply to a
+message. Unavailable interfaces are disabled. These settings apply to
+iDive tools. Check separate permissions for the agent's own tools and
+project files.
+
+### Add a local model
+
+1. Turn on **Enable AI Agent** and choose **Apply**. Start your model
+   server on this computer and make a chat model available.
+2. Open **Settings → AI Agent Support → Local models**. Choose **+ Ollama**
+   or **+ LM Studio** to fill in the server address. Choose **+ Other**
+   to enter the local HTTP address of another OpenAI-compatible server,
+   for example `http://127.0.0.1:8080/v1`.
+3. Choose **Find models** and select a model under **Available**, or type
+   its exact ID in **Model**. Discovery requests only the list of models.
+   Give the profile a name such as **RPG helper** or leave it blank to
+   use the model ID. Each profile needs a unique name.
+4. Choose **Apply**, then **Open AI Agent**. Pick the **Local** entry in the
+   agent list. Add as many profiles as you need. Choose **New chat** before
+   switching agents. iDive remembers your last selection.
+
+Local chat requires a server on this computer that accepts requests without
+an API key. iDive does not install models. Check where your server processes
+requests, since even a local server can forward them to another provider.
+Each message includes earlier turns in this chat and, if you chose **Share**,
+the member snapshot and saved baseline. Large members may exceed your model's
+context size. Local models have no access to project files, tools or archived
+versions through iDive. The history switch applies to Codex, Bob and MCP clients.
+
+### Generate or insert SQL
+
+Open the Editor on the desired connection. In the integrated AI Agent
+panel, try one of these requests.
+
+- “Generate SQL to list active jobs in QINTER.” Use **Copy SQL** or **Insert**
+  beside the query. Generating alone leaves the script unchanged.
+- “Create a query for QINTER and insert it into my active SQL script.”
+  iDive inserts the query at the cursor or after the current statement.
+  **Insert** keeps existing statements, including selected text.
+- “Clear my existing SQL script and replace it with a query for active
+  jobs in QINTER.” Check for **Replace entire SQL script** beside **Send**.
+  iDive waits for one complete SQL block before replacing the script.
+  One Undo restores the previous text. To use the query in the last
+  reply, say “Replace my SQL script with that.”
+- “Create and insert a query for QINTER into a new tab.” A **new script**
+  also opens a separate SQL tab.
+- “Create and insert a query for QINTER into a new source file member.”
+  With Host Source Editor enabled, this opens an unsaved SQL member.
+  Choose **Save** to specify the source file, library and new member name.
+  The default is `*CREATE`.
+
+Check the hint beside **Send** to see which destination iDive recognized.
+Automatic insertion requires one SQL code block in the reply. You can
+switch to 5250 or another panel while waiting. A brief notice appears
+when the agent replies, and your keyboard stays in the current panel.
+Leave the AI Agent panel open or detached. If you change the active
+script, connection or target cursor, review the reply and use **Insert**
+in the desired SQL script. Inserting SQL never runs it.
+
+### Member history and external agents
+
+**Allow access to local source member history** is off by default. Turn it on and
+click **Apply** to include local history with every member you choose to
+share. Only the currently shared member is accessible. For a regression,
+ask which local revision first shows the suspect change. Archives can have gaps and a
+local revision alone cannot prove which version was deployed.
+
+To use another MCP client, open **MCP Server…**, select an open member and choose **Copy configuration**.
+The clipboard contains a private access key and a command for a local stdio
+MCP server. Paste it only into a trusted client. Adapt the configuration
+format to that client if needed. Keep it out of version control.
+
+**End sharing**, **New chat**, closing the panel or member, and disconnecting
+the owning connection revoke access. Closing just the detached window docks
+the panel. Changing agents or permissions ends the chat. Ending access cannot erase data
+the agent already received. iDive exposes read-only member tools. The
+agent's own permissions, tools and retention policies still apply.

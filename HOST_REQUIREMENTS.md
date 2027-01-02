@@ -2,7 +2,7 @@
 
 [User Guide](USER_GUIDE.md) · [Downloads](README.md#downloads)
 
-For desktop 1.1.4, start with the Remote Command and Database host servers.
+For desktop 1.1.5, start with the Remote Command and Database host servers.
 Ask your IBM i administrator which host name, TLS setting and services to
 use. Each additional feature below uses its own service. An SQL connection
 can work even when a display or printer cannot connect.
@@ -27,7 +27,7 @@ it asks for the secure service name, such as `as-database-s`. Enter a port
 from 1 through 65535 to bypass lookup for that service.
 
 **Telnet TLS** controls both 5250 displays and virtual printers.
-`*CONNECTION` follows **Secure (TLS)**. Use `*ON` or `*OFF` for a separate
+`*TLS` follows **Secure TLS**. Use `*ON` or `*OFF` for a separate
 choice. **Telnet Port** uses 992 with TLS or 23 without it when set to
 `*AUTO`. Telnet does not use the mapper. Changing a port leaves TLS unchanged.
 Explicit ports stay fixed when you switch TLS modes.

@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.5 - 2 January 2027
+
+### Set up a workspace for each role
+
+- In **Settings → Startup Panels**, choose a User Class or arrange your own tabs. Start with a 5250 workstation, a SQL-only workspace, an Admin console or a full development setup. You can hide Session Log and disable Command Entry separately.
+- Turn on **Auto-connect at Startup** for one or more saved connections. Choose a **Primary Connection** to bring its tab forward. Each system can open a different panel and Admin view.
+
+### Work with 5250 sessions
+
+- Use **+** to open a saved session, create one or connect once. Right-click a session tab to run another copy, detach it or close it. Closing a tab keeps its saved configuration.
+- Choose a display and screen size together. Connected tabs show the workstation and system. The primary terminal takes keyboard focus on startup. A toolbar shortcut opens Peripherals.
+
+### Try AI Agent Support on desktop
+
+- **Off by default.** iDive skips agent detection and setup prompts while support is off. To opt in, use **Settings → AI Agent Support**, then **Apply**. Bring your own agent or local model.
+- Ask about a source member you choose to share or request SQL for review. Explicit insert and replace requests can edit a script. iDive's agent tools cannot run SQL or CL. Local source history sharing starts off.
+- Your agent may send prompts and shared data to its provider. Review [privacy and sharing](https://github.com/bobcozzi/IBMi-iDive/blob/main/PRIVACY.md) before sharing client code.
+
+### Results, logs and files
+
+- Refresh SQL results or detach a copy directly from Results. The original tab stays available.
+- Search Joblog without hiding surrounding messages. Filter Session Log by text, local date and time. Password change failures show the full message and a retry option.
+- Drag IFS files from anywhere on a row, including multiple selected files. Spooled Files skips finished entries whose contents are gone.
+
+Windows users should install the signed x64 MSI and launch **IBMi-iDive** from the Start menu. Replace shortcuts to older portable copies.
+
+The desktop beta continues through February 14, 2027, Chicago time. See the [User Guide](https://github.com/bobcozzi/IBMi-iDive/blob/main/USER_GUIDE.md) or [download the PDF](https://github.com/bobcozzi/IBMi-iDive/raw/main/iDive-User-Guide.pdf).
+
 ## 1.1.4 - 1 January 2027
 
 ### Find and compare source members
